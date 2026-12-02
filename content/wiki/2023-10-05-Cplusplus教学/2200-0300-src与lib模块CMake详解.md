@@ -1,5 +1,6 @@
 ---
 title: "src与lib模块CMake详解"
+visibility: public
 ---
 
 本节讲三个层次：

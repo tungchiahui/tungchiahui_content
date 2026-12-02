@@ -1,5 +1,6 @@
 ---
 title: "STM32CubeIDE-VScode环境搭建"
+visibility: public
 ---
 
 ***`（本教程为2026年4月创建的，可能与以后的版本有些出入）`***

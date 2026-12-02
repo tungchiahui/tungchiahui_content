@@ -1,5 +1,6 @@
 ---
 title: "Launch"
+visibility: public
 ---
 
 ### 概述

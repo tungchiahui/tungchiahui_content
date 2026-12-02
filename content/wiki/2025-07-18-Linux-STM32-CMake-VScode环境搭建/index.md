@@ -1,5 +1,6 @@
 ---
 title: "Linux-STM32-CMake-VScode环境搭建（已经废弃）"
+visibility: public
 ---
 
 **`本教程已经过时，请看下方的新教程`**<br>

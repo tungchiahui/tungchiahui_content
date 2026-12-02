@@ -1,5 +1,6 @@
 ---
 title: "Joint-Trajectory-Controller"
+visibility: public
 ---
 
 > 轨迹是时间轴上的关节目标，不只是一次位置数组赋值。

@@ -1,5 +1,6 @@
 ---
 title: "controller_server（路径跟踪、进度检查与到达判定）"
+visibility: private
 ---
 
 ## controller_server（路径跟踪、进度检查与到达判定）

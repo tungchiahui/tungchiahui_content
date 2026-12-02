@@ -1,5 +1,6 @@
 ---
 title: "将Ign Gazebo迁移至Gz Sim"
+visibility: public
 ---
 
 ### 将Ign Gazebo迁移至Gz Sim

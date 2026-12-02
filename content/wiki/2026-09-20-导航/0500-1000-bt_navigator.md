@@ -1,5 +1,6 @@
 ---
 title: "bt_navigator（行为树导航任务调度）"
+visibility: private
 ---
 
 ## bt_navigator（行为树导航任务调度）

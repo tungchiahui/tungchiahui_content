@@ -1,5 +1,6 @@
 ---
 title: "semaphore、latch 与 barrier"
+visibility: public
 ---
 
 C++20 在：

@@ -1,5 +1,6 @@
 ---
 title: "Linux硬件通信"
+visibility: public
 ---
 
 ## Linux 机器人通信基础教程介绍

@@ -1,5 +1,6 @@
 ---
 title: "ARM Keil MDK(ARM单片机环境搭建)"
+visibility: public
 ---
 
 ### 介绍以及环境推荐

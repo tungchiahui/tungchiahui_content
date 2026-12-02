@@ -1,5 +1,6 @@
 ---
 title: "Ignition Gazebo（Gazebo Fortress）"
+visibility: public
 ---
 
 

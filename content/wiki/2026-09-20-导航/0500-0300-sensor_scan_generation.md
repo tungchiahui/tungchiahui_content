@@ -1,5 +1,6 @@
 ---
 title: "sensor_scan_generation（雷达点云换系与底盘、云台位姿转换）"
+visibility: private
 ---
 
 ## sensor_scan_generation（雷达点云换系与底盘、云台位姿转换）

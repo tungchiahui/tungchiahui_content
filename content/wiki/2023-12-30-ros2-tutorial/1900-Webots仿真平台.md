@@ -1,5 +1,6 @@
 ---
 title: "Webots仿真平台"
+visibility: public
 ---
 
 这个平台用来测运动学很舒服。

@@ -1,5 +1,6 @@
 ---
 title: "OpenCV_CUDA环境搭建"
+visibility: public
 ---
 
 ### Linux

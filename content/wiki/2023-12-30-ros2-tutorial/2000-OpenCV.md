@@ -1,5 +1,6 @@
 ---
 title: "OpenCV"
+visibility: public
 ---
 
 ### OpenCV

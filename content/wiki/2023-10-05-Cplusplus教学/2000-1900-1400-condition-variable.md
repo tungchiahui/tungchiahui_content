@@ -1,5 +1,6 @@
 ---
 title: "condition_variable"
+visibility: public
 ---
 
 `std::condition_variable` 用来解决这样一类问题：

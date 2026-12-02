@@ -1,5 +1,6 @@
 ---
 title: "small_gicp_relocalization（先验点云地图重定位）"
+visibility: private
 ---
 
 ## small_gicp_relocalization（先验点云地图重定位）

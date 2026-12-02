@@ -1,5 +1,6 @@
 ---
 title: "Gz Sim（Gazebo Harmonic）"
+visibility: public
 ---
 
 ### Gz Sim（Gazebo Harmonic 及之后的版本（ROS2 Jazzy及之后的版本））

@@ -1,5 +1,6 @@
 ---
 title: "global_costmap（全局规划代价地图）"
+visibility: private
 ---
 
 ## global_costmap（全局规划代价地图）

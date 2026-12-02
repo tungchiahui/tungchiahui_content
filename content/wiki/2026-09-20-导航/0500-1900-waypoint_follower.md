@@ -1,5 +1,6 @@
 ---
 title: "waypoint_follower（逐点导航与到点等待）"
+visibility: private
 ---
 
 ## waypoint_follower（逐点导航与到点等待）

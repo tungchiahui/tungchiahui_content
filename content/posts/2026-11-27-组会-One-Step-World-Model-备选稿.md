@@ -1,5 +1,6 @@
 ---
 title: 组会｜清华 × 小米一步世界模型与多模态导航
+visibility: public
 ---
 
 ## 1. One-Step 一次生成 11 帧

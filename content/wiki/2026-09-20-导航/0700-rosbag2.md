@@ -1,5 +1,6 @@
 ---
 title: "rosbag2"
+visibility: private
 ---
 
 ## 基础概念

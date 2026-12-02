@@ -1,5 +1,6 @@
 ---
 title: "Joint-Trajectory-Controller"
+visibility: public
 ---
 
 > 轨迹控制器在时间轴上执行目标点。本节沿用自己的双关节工程，不再创建另一套模型。

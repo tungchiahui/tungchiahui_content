@@ -1,5 +1,6 @@
 ---
 title: "behavior_server（恢复行为与空闲方向移动）"
+visibility: private
 ---
 
 ## behavior_server（恢复行为与空闲方向移动）

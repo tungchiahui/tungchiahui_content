@@ -1,5 +1,6 @@
 ---
 title: "loam_interface（Point-LIO输出的坐标与话题适配）"
+visibility: private
 ---
 
 ## loam_interface（Point-LIO输出的坐标与话题适配）

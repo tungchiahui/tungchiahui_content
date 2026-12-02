@@ -1,5 +1,6 @@
 ---
 title: "smoother_server（全局路径平滑）"
+visibility: private
 ---
 
 ## smoother_server（全局路径平滑）

@@ -1,5 +1,6 @@
 ---
 title: "map_server（已有二维地图加载与发布）"
+visibility: private
 ---
 
 ## map_server（已有二维地图加载与发布）

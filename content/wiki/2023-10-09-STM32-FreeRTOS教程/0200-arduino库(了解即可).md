@@ -1,5 +1,6 @@
 ---
 title: "arduino库(了解即可)"
+visibility: public
 ---
 
 ### arduino库（Qualcomm Arduino、esp32）

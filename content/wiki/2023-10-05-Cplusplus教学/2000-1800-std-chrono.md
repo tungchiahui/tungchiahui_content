@@ -1,5 +1,6 @@
 ---
 title: "std::chrono"
+visibility: public
 ---
 
 ## 本节解决什么问题

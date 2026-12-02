@@ -1,5 +1,6 @@
 ---
 title: "插件使用教程"
+visibility: public
 ---
 
 ### CubeMX安装FW

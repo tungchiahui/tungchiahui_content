@@ -1,5 +1,6 @@
 ---
 title: "北极熊导航复现日志"
+visibility: private
 ---
 
 ## 北极熊导航复现日志

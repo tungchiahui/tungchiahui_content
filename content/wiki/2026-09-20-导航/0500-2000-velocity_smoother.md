@@ -1,5 +1,6 @@
 ---
 title: "velocity_smoother（速度限幅与加减速平滑）"
+visibility: private
 ---
 
 ## velocity_smoother（速度限幅与加减速平滑）

@@ -1,5 +1,6 @@
 ---
 title: "MicroROS"
+visibility: public
 ---
 
 https://micro.ros.org/

@@ -1,5 +1,6 @@
 ---
 title: "VScode远程开发"
+visibility: public
 ---
 
 如何SSH那样在VScode中远程开发容器里的系统呢?

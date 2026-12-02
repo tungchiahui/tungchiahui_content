@@ -1,5 +1,6 @@
 ---
 title: "pointcloud_to_laserscan（三维地形点云转二维扫描）"
+visibility: private
 ---
 
 ## pointcloud_to_laserscan（三维地形点云转二维扫描）

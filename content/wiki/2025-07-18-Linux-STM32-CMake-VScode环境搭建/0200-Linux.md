@@ -1,5 +1,6 @@
 ---
 title: "Linux"
+visibility: public
 ---
 
 ### 环境介绍
