@@ -1,5 +1,6 @@
 ---
 title: "slam_toolbox（二维地图生成与轨迹优化）"
+visibility: private
 ---
 
 ## slam_toolbox（二维地图生成与轨迹优化）

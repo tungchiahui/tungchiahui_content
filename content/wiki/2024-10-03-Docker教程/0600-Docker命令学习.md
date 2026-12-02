@@ -1,5 +1,6 @@
 ---
 title: "Docker命令学习"
+visibility: public
 ---
 
 ### 参考文档

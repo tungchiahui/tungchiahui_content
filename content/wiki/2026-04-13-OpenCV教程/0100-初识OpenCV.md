@@ -1,5 +1,6 @@
 ---
 title: "初识OpenCV"
+visibility: public
 ---
 
 ### 简介

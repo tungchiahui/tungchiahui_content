@@ -1,5 +1,6 @@
 ---
 title: "std::function"
+visibility: public
 ---
 
 ## 本节解决什么问题

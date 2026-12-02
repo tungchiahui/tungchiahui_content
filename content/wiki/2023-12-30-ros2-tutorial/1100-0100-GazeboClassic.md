@@ -1,5 +1,6 @@
 ---
 title: "Gezebo Classic"
+visibility: public
 ---
 
 ### Gazebo([Gazebo Classic](https://classic.gazebosim.org/))

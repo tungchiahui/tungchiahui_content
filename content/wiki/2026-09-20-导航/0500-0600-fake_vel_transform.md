@@ -1,5 +1,6 @@
 ---
 title: "fake_vel_transform（云台系速度转换与底盘自旋）"
+visibility: private
 ---
 
 ## fake_vel_transform（云台系速度转换与底盘自旋）

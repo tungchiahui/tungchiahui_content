@@ -1,5 +1,6 @@
 ---
 title: "read-update-write控制周期"
+visibility: public
 ---
 
 > 本节回答：是谁在调 read？订阅回调和 update 是否处在同一个循环？period 为什么不能直接写成 0.01？

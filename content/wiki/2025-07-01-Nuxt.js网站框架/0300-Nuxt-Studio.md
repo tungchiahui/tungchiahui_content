@@ -1,5 +1,6 @@
 ---
 title: "Nuxt Studio教程"
+visibility: public
 ---
 
 ## 简介

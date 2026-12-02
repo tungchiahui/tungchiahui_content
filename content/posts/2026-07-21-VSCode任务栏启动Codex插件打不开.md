@@ -1,5 +1,6 @@
 ---
 title: Linux下从任务栏启动VS Code时Codex插件打不开的解决方法
+visibility: public
 ---
 
 ## 问题现象

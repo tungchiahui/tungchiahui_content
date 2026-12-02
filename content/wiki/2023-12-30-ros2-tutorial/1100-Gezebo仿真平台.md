@@ -1,5 +1,6 @@
 ---
 title: "Gezebo仿真平台"
+visibility: public
 ---
 
 ### 简述

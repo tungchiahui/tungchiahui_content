@@ -1,5 +1,6 @@
 ---
 title: "回溯rosbag2"
+visibility: public
 ---
 
 ### 概述

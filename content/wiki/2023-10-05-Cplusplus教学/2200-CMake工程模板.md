@@ -1,5 +1,6 @@
 ---
 title: "CMake工程模板"
+visibility: public
 ---
 
 本章用一个支持 Linux 和 Windows 的 CMake 工程模板来讲解 C++ 项目如何组织、构建、安装和引入第三方库。

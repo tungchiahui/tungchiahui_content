@@ -1,5 +1,6 @@
 ---
 title: "robot_description（机器人模型与关节定义）"
+visibility: private
 ---
 
 ## robot_description（机器人模型与关节定义）

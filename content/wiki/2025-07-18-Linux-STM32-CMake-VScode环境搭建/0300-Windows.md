@@ -1,5 +1,6 @@
 ---
 title: "Windows"
+visibility: public
 ---
 
 ### 环境准备

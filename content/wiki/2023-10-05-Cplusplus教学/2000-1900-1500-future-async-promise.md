@@ -1,5 +1,6 @@
 ---
 title: "future、async、promise 与 packaged_task"
+visibility: public
 ---
 
 `std::thread` 很适合表达：

@@ -1,5 +1,6 @@
 ---
 title: "Moveit2工业机器人机械臂"
+visibility: public
 ---
 
 https://moveit.ros.org/

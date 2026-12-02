@@ -1,5 +1,6 @@
 ---
 title: "pb_teleop_twist_joy_node（手柄输入与可替换控制入口）"
+visibility: private
 ---
 
 ## pb_teleop_twist_joy_node（手柄输入与可替换控制入口）

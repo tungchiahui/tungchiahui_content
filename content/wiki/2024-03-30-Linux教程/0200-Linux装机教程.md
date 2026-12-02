@@ -1,5 +1,6 @@
 ---
 title: "Linux装机教程"
+visibility: public
 ---
 
 ### 实体机（双系统，最推荐）

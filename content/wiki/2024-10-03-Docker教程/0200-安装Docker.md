@@ -1,5 +1,6 @@
 ---
 title: "安装Docker"
+visibility: public
 ---
 
 ### Linux安装Docker Engine(推荐)

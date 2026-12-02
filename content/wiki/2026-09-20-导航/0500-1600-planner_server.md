@@ -1,5 +1,6 @@
 ---
 title: "planner_server（Theta*全局路径规划）"
+visibility: private
 ---
 
 ## planner_server（Theta*全局路径规划）

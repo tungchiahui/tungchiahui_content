@@ -1,5 +1,6 @@
 ---
 title: "jthread 与 stop_token"
+visibility: public
 ---
 
 C++20 提供了：

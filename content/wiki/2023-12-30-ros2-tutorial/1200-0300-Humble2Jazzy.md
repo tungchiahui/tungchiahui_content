@@ -1,5 +1,6 @@
 ---
 title: "Humble与Jazzy导航的差异"
+visibility: public
 ---
 
 ## 参考的官方 Jazzy 示例

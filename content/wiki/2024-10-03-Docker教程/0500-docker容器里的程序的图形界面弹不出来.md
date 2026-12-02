@@ -1,5 +1,6 @@
 ---
 title: "docker容器里的程序的图形界面弹不出来"
+visibility: public
 ---
 
 （等你成功创建容器后，再回来搞这个操作）
