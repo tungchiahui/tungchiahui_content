@@ -7,7 +7,7 @@ project:
   order: 30
   status: ongoing
   period: 2026-09/present
-  cover: null
+  cover: https://cdn.tungchiahui.cn/tungwebsite/assets/images/undate/2026/12/11/1796979413941-8c51cae8.webp
   code: https://github.com/tungchiahui/ysu2026_rm_sentry
   demo: null
   video: null
