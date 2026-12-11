@@ -379,6 +379,20 @@
         "costUsd": 0.000053
       }
     },
+    "a56221d8593530c6b3048b3b98dac5bc8862b682d98240820010e998024622cd": {
+      "normalizationVersion": 1,
+      "sourceHash": "08e4cbbd932c41072c81831375a1b1c8e20f90f9659202d576e8004c216ac0cf",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "两路数据来自不同设备，空间变换和时间一致性需要分别检查。仓库把用于观察对齐情况的点云预览与提供给里程计的正式输入分开，测试覆盖同步状态变化、数据缺失和单路回退。诊断记录能说明当时实际采用了哪一路输出，便于把地图异常和相应的传感器状态对应起来。",
+      "translatedText": "The two streams come from different devices, so spatial alignment and timing consistency are checked separately. The repository separates the cloud used to inspect alignment from the input supplied to odometry. Tests cover changes in synchronization state, missing data, and fallback to one sensor. Diagnostics record which output was active at the time, making it easier to relate mapping anomalies to the corresponding sensor state.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "a562f802ae7036cd805734f489ab67b6c35542d504ec578145182ecc9c7e9238": {
       "normalizationVersion": 1,
       "sourceHash": "df2d4c173a08b56208ec02b81ca3bcb66ec0c6a8162628bd364b4cd99dde63d2",

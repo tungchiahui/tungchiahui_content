@@ -239,6 +239,20 @@
         "costUsd": 0.000079
       }
     },
+    "5f39512fded15c48ea22ed1fec7bd9519893afe0e094ebce9cac2db2a421a3d5": {
+      "normalizationVersion": 1,
+      "sourceHash": "294fe6e086b4ed1cf6ff3b19d897b8cfae9433710bc94922b3e27563da93c6ad",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "工程也提供 rosbag 录制和回放入口。一份带传感器数据及坐标变换的记录可以用来复看异常，再比对不同配置下的结果。仿真适合先检查导航节点和消息接口，回放适合复现已有问题，实际安装与车辆运动相关的现象则在实车上核对。",
+      "translatedText": "The project also provides rosbag recording and playback. A recording with sensor data and transforms lets us inspect an anomaly again and compare results across configurations. Simulation helps check navigation nodes and message interfaces first. Replay reproduces recorded issues. Effects tied to the actual installation and vehicle motion are checked on the robot.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "5f3b19f57aecb8bcc697e89ca3d7610c33decbbd112e24ede91c80ee78754009": {
       "normalizationVersion": 1,
       "sourceHash": "6acc298b3b099232f00b7347eb4de17d1287857116cce0ace9e8b401007803ed",

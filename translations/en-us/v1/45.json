@@ -379,6 +379,20 @@
         "costUsd": 0.000056
       }
     },
+    "4562b50810ec82d181e4bf94ec3aa251dbef1902e8bf195787197a4e31b12ae4": {
+      "normalizationVersion": 1,
+      "sourceHash": "7065b429488daf7c11e639c57f1a7fc2e4c5e530abaa19ca861c9d405bd4437f",
+      "contextFingerprint": "a5f185bc38525a15cace4a355b4741bff61e89e87fa4f753b47b9429bcad5018",
+      "sourceText": "舵轮用位置外环生成期望转向速度，再由速度内环计算电机输出。平移时，程序结合上一周期的舵角判断转向方向，需要时采用等效舵角并反转行走轮，减少舵轮转过的角度。行走和转向命令分别走 CAN1 与 CAN2，联调时可分开检查转向到位与轮速跟踪。 [舵轮串级控制源码](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/ER/applications/Src/pid_user.c)",
+      "translatedText": "The outer position loop generates a steering speed target, and the inner speed loop computes the motor output. In translation, the code considers the previous steering angle and can choose an equivalent steering angle with reversed drive direction to shorten the steering travel. Drive and steering commands use CAN1 and CAN2 respectively, so steering position and wheel speed can be checked independently during integration. [Cascaded steering control source](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/ER/applications/Src/pid_user.c)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "4568c6eaeee4f36f1a294ae6f79155c965a0545ac944cc83008bfd3f0af70be7": {
       "normalizationVersion": 1,
       "sourceHash": "40bdc9913469231e50a394bbba4de3e547e3e5ce57c4037bdfa9d5623022ecd1",

@@ -379,6 +379,20 @@
         "costUsd": 0.000072
       }
     },
+    "2f89aeae76f3f5f32bc6c83696c6cf90b6056436f4edcc7d5386278ee55473f6": {
+      "normalizationVersion": 1,
+      "sourceHash": "538fa7434059330491c86302640e3647072c6904f3a6611c2a2e27c2061c4cb2",
+      "contextFingerprint": "f4623450a4b1f6f8960dc95d3b159f8d16e307018211c04ba181ff863d803a32",
+      "sourceText": "Gazebo Sim 通过 `ros_gz_bridge` 把速度指令、扫描、里程计和仿真时钟接到 ROS 侧。仿真和实车都能从 RViz2 查看扫描与坐标关系，便于复用导航调试流程。当前仿真的差速插件适合验证消息接口与二维导航，实车的独立联调重点是四轮符号、横移里程计和串口反馈稳定性。 [仿真桥接配置](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/sim02_gzsim/launch/gazebo_sim_world.launch.py)",
+      "translatedText": "Gazebo Sim uses `ros_gz_bridge` to connect velocity commands, scans, odometry, and the simulation clock to ROS. RViz2 shows scans and transforms for both simulation and hardware, so the same navigation checks can be reused. The current differential-drive simulation is useful for checking message interfaces and 2D navigation. Hardware integration focuses on the four wheel directions, lateral odometry, and serial feedback consistency. [Simulation bridge configuration](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/sim02_gzsim/launch/gazebo_sim_world.launch.py)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "2f9179aeaa6257346dc6664579d3e8a24c633e26d2ccf69f62005defbd72575a": {
       "normalizationVersion": 1,
       "sourceHash": "318dd04f855d91f8682d00ed57f168c195e332be4e59dd9ca787116eb6d907ba",
@@ -533,6 +547,20 @@
         "costUsd": 0
       }
     },
+    "2fae9a62a55f6718babf0613f6eda0b362de0a8b64318c0d6c710072b1a152fe": {
+      "normalizationVersion": 1,
+      "sourceHash": "614229067a10ec0c93b8fcfb4df81914e9c43937d7118c90b192ec9a696196e9",
+      "contextFingerprint": "3e3c76a39f775b72874a8b1dc2642fb4f5df7fed9c721538e6174b4769f9df30",
+      "sourceText": "底盘节点接收 ROS 的速度指令并通过串口发给下位机，同时读取四轮转速。节点根据麦克纳姆运动学计算车体的纵向、横向和旋转速度，再发布轮式里程计与 `odom` 到 `base_link` 的 TF。激光雷达输出二维扫描，IMU 通过独立节点提供姿态数据。 [底盘通信与里程计源码](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/tree/557c837f8b4dd94afd1698ce632513bf7fa45972/src/sensor04_odom_kc)",
+      "translatedText": "The chassis node receives velocity commands from ROS, sends them to the microcontroller over serial, and reads the speed of all four wheels. It computes forward, lateral, and angular velocity from the mecanum kinematics, then publishes wheel odometry and the TF transform from `odom` to `base_link`. The LiDAR publishes 2D scans, and a separate IMU node provides orientation data. [Chassis communications and odometry source](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/tree/557c837f8b4dd94afd1698ce632513bf7fa45972/src/sensor04_odom_kc)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "2fb14e22bba562875cf1e69093fbb6853f921b84dad706ada757c30b9a302367": {
       "normalizationVersion": 1,
       "sourceHash": "eee8b192e1df2c311378176c0d9e8622aa9fea57477498170b68f14773dd48e5",
@@ -545,6 +573,20 @@
         "inputTokens": 154,
         "outputTokens": 39,
         "costUsd": 0.000093
+      }
+    },
+    "2fb31858ecef26b11231b9790b931e5e38d392142a815feb717cd628d0cac819": {
+      "normalizationVersion": 1,
+      "sourceHash": "7a003740e566f65db4f79ef412e077a02316e7fc22c75b2383ec46949eb2c22b",
+      "contextFingerprint": "c69e90384ffd2ae4ace52e4f1c716e20270525c32e5fbc6aed71d193986eb89d",
+      "sourceText": "建图工作流保留两种产物。三维 PCD 点云用于点云观察和后续重定位，二维 PGM 与 YAML 描述占据栅格及其空间参考，供导航使用。仓库中的离线工具可以从录制数据导出逐帧点云和传感器位姿，并将整理后的点云转换为二维栅格。地图处理结果可以追溯到原始记录。 [离线地图处理工具](https://github.com/tungchiahui/ysu2026_rm_sentry/tree/12b4394cdb813083b9aee84bc018016fa1204e31/src/mapping_tools)",
+      "translatedText": "The mapping workflow keeps two outputs. The 3D PCD map is used for point-cloud inspection and subsequent relocalization. The PGM and YAML files represent the 2D occupancy map and its spatial reference for navigation. The offline tools export individual scans and sensor poses from recordings and convert the processed point cloud to a 2D grid. That makes the generated map traceable to its original recording. [Offline mapping tools](https://github.com/tungchiahui/ysu2026_rm_sentry/tree/12b4394cdb813083b9aee84bc018016fa1204e31/src/mapping_tools)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
       }
     },
     "2fb38f78aabb0f3ef9240d08247c80037501a76d826adce575dfeac92b0d6f61": {

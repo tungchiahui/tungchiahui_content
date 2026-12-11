@@ -365,6 +365,20 @@
         "costUsd": 0.000082
       }
     },
+    "da7c9881e04329ebc7de43ff0ae349704e892e4f11fd0ce44430c8afb7187478": {
+      "normalizationVersion": 1,
+      "sourceHash": "9b7ee9705bd29e964b482b6d2e45b00d8275b1ecdab624572f77cc439fd4b188",
+      "contextFingerprint": "b11748b690506f626dfafd18f03bfbdae2f98e50b38d1dab2e2af8f4d2f94112",
+      "sourceText": "ER 的舵轮方案分别计算行走轮的速度和舵轮的角度，并分别做闭环控制。航向由 IMU 提供，平面位置由 OPS9 提供，两路数据进入同一底盘状态。 [ER 底盘控制源码](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/ER/applications/Src/chassis_api.c)",
+      "translatedText": "The ER swerve chassis computes drive speed and steering angle separately and tracks each with its own control loop. The IMU supplies heading, and OPS9 supplies planar position. Both feed into the same chassis state. [ER chassis control source](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/ER/applications/Src/chassis_api.c)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "da7f6df88144a807d2d16fc764f66316b44f410b5f899ce6f22fc579c2ac408b": {
       "normalizationVersion": 1,
       "sourceHash": "53004b437a3966680a3b63a57f8524de607bd82232fbcbee6e3729f73a488750",

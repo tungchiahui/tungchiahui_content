@@ -715,6 +715,20 @@
         "costUsd": 0.000055
       }
     },
+    "3bcb8855777b2f4de36714ba6df6f3fb080f10d64e3ee9cd93c90bc9ef633d27": {
+      "normalizationVersion": 1,
+      "sourceHash": "1543a45bb903b1a8aadb7a6434a9f77e322d5f36c0ed614ca2d1aadc1e4b4abf",
+      "contextFingerprint": "9caf6ab823cd4e307a6769cc66579901e1268b5e0ab4cba4ae44c3ae8444d009",
+      "sourceText": "工程以北极熊导航为基础，在 ROS 2 Humble 上维护独立的仿真和实车导航入口。实车由 Point-LIO 提供激光惯性里程计，建图时记录点云，使用已有地图导航时由 small_gicp 完成重定位。Nav2 在地图、定位和障碍物信息的基础上做路径规划与导航控制。 [导航启动与配置源码](https://github.com/tungchiahui/ysu2026_rm_sentry/tree/12b4394cdb813083b9aee84bc018016fa1204e31/src/pb2025_sentry_nav/pb2025_nav_bringup)",
+      "translatedText": "The project builds on the Polar Bear navigation stack and provides separate simulation and hardware launch configurations for ROS 2 Humble. On the robot, Point-LIO provides LiDAR-inertial odometry. The mapping workflow records point clouds, and navigation against an existing map uses small_gicp for relocalization. Nav2 uses the map, localization, and obstacle data to plan paths and control navigation. [Navigation launch and configuration source](https://github.com/tungchiahui/ysu2026_rm_sentry/tree/12b4394cdb813083b9aee84bc018016fa1204e31/src/pb2025_sentry_nav/pb2025_nav_bringup)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "3bce7d6ea04a4860a36b917cc56b950b41f030617359d9bb76612d68d2b5b8ca": {
       "normalizationVersion": 1,
       "sourceHash": "62ca02888119b9ca020ee6021022b57af1c13144009523120af5f37cd6a44919",

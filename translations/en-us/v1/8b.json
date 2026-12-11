@@ -673,6 +673,20 @@
         "costUsd": 0.000139
       }
     },
+    "8bd24833f14d378ffddede4fb14ecd6be71684adedfc940e6439460589421049": {
+      "normalizationVersion": 1,
+      "sourceHash": "757b51f3653ab10fd6817a376a34da3acafd88f3bd5a38ce1b54da12c073ba65",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "两套实现可以沿相同的顺序联调。先核对电机编号、正反向和编码器读数，再检查整车前进、横移和转向，最后看转向结束后能否稳定维持航向。ER 额外关注舵轮过零和换向时的轮速变化，RR 则关注横移时四轮目标的符号与实际方向是否一致。这些检查把机械安装、传感器反馈和 PID 整定分开，方便在整车问题出现时定位原因。",
+      "translatedText": "Both drivetrains can be checked in the same order. Verify motor numbering, rotation directions, and encoder readings, then check forward motion, lateral motion, and turning. The final check is whether the robot holds its heading after a turn. The ER also warrants checking drive speed across steering wraparound and reversals. For the RR, compare the signs of the four wheel targets with actual travel during lateral motion. These checks isolate mechanical installation, sensor feedback, and PID tuning when a problem appears on the assembled robot.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "8bd685c6a7131e570afffb92c8f5c60d3dcdeab7dc75d0ba70b47169e9f8ee30": {
       "normalizationVersion": 1,
       "sourceHash": "8ceb5996cc4e2bcf6ef931de381de8405bb32e6ec6213291c3874ba8e30639de",

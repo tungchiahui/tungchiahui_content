@@ -29,6 +29,20 @@
         "costUsd": 0
       }
     },
+    "aa08667c8b6703cd7a9ac8a09f1d9110ae8f125c042960fd2868410d46e70b7f": {
+      "normalizationVersion": 1,
+      "sourceHash": "c4398788d80ff1030dc6e5c18a0676389426414b8edc362468fb6132e5e9d5e3",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "两台车都把底盘控制放在独立的 FreeRTOS 任务里。控制任务读取遥控输入与当前模式，更新底盘姿态和运动目标，再根据电机反馈做 PID 闭环，通过 CAN 下发控制量。两套底盘的差别主要在底盘指令如何转换成轮组目标。",
+      "translatedText": "Both robots run chassis control in a dedicated FreeRTOS task. The task reads the remote input and current mode, updates the chassis pose and motion targets, uses motor feedback in a PID loop, and sends the resulting commands over CAN. The two drivetrains differ mainly in how they translate chassis commands into wheel targets.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "aa11f101a4c00e0123c71c9b1dd377d3df7ca363828f86abc7c06809538751ae": {
       "normalizationVersion": 1,
       "sourceHash": "bacc9f86948ea66bf4c66fa54bd862d16f74f3949ae4f593f415ff6707f6f9a5",
@@ -293,6 +307,20 @@
         "inputTokens": 141,
         "outputTokens": 19,
         "costUsd": 0.000066
+      }
+    },
+    "aa55da9404d74f13eeb1ecaef1ac140bec377a9dc9e852f7afe7e536f39206ea": {
+      "normalizationVersion": 1,
+      "sourceHash": "0bf90496d3d27b05799a19e4f7f5322efa6475ba01589c08d7ce26d2ba806ef9",
+      "contextFingerprint": "5f1b7f7db1c190588dbbd5835a2246e0d06a25a02251dd6c7a6110935b310983",
+      "sourceText": "建图提供 SLAM Toolbox 和 Cartographer 两套配置。已有地图通过 Map Server 加载，AMCL 使用全向运动模型做定位。Nav2 采用 NavFn 做全局规划、DWB 做局部控制，并用激光扫描更新代价地图。当前 DWB 参数将横向速度限制为零，默认导航采用前进与转向，横移由底盘运动学与里程计链路支持。 [Nav2 参数配置](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/nav05_navigation2/params/nav2.yaml)",
+      "translatedText": "Mapping configurations are available for SLAM Toolbox and Cartographer. Map Server loads an existing map, and AMCL localizes with an omnidirectional motion model. Nav2 uses NavFn for global planning and DWB for local control, with laser scans updating the costmaps. The current DWB configuration sets lateral velocity to zero, so the default navigation uses forward motion and turning. The chassis kinematics and odometry support lateral motion. [Nav2 parameters](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/nav05_navigation2/params/nav2.yaml)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
       }
     },
     "aa572911e149aa17fdc437b14e5ec9039d61d4161cd39b89b65863b0ddac3c1c": {

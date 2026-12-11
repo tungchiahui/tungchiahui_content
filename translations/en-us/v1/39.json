@@ -505,6 +505,20 @@
         "costUsd": 0.00008
       }
     },
+    "397359f2251ca6d02f9e5a580911e172390781ddd8caaa684f9c234a8026b58a": {
+      "normalizationVersion": 1,
+      "sourceHash": "440d8348202893d888e948521c5307275ba46126db8993e85df4d0f00f69e63d",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "全局代价地图以地图坐标系为基准，局部代价地图以里程计坐标系为基准，随车体滚动。局部规划用激光观测更新障碍物，结合膨胀层处理车体周围的通行空间。联调时可以分别查看全局路径和局部轨迹，区分地图中的路径可达性问题和当前障碍物导致的局部控制问题。",
+      "translatedText": "The global costmap uses the map frame. The local costmap uses the odometry frame and rolls with the robot. Local planning updates obstacles from laser observations and uses the inflation layer to account for clearance around the robot. Comparing the global path and local trajectory during integration helps distinguish a route that is blocked on the map from a local control issue caused by a current obstacle.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "39767d136e7c3a666521795bd5e04e2586643da11d347f5ce930b3dfbb60f8bf": {
       "normalizationVersion": 1,
       "sourceHash": "e565285b5aaaa16d67b36e38ef1d0ebee1fb26b304cbb275cdd6845848b0d4bc",

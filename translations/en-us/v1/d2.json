@@ -421,6 +421,20 @@
         "costUsd": 0
       }
     },
+    "d241f72310db971e3782da2c20001f5a1b6237ef2261a7bf174f2ac67da92d20": {
+      "normalizationVersion": 1,
+      "sourceHash": "d8646766a72c3cc9d57434348d1d449a375a5eed19b50d3e0d9954b8eedb7305",
+      "contextFingerprint": "3392e9545fad2d1dc9597cfd25932fc8539cf9d7cc5500b67607b0f459ec2499",
+      "sourceText": "运动学先用轮半径把 RPM 转成轮缘线速度，再按轮序与安装方向求出车体坐标系下的三个速度分量。积分先用轮速推算航向变化，再把车体平面速度旋转到里程计坐标系累积位置。同一次回调用相同的时间戳和姿态发布里程计与 TF。当前这条积分链路以轮速为输入，IMU 姿态单独发布。 [麦克纳姆里程计实现](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/sensor04_odom_kc/src/odom_mecX4.cpp)",
+      "translatedText": "The kinematics convert RPM to linear wheel speed using the wheel radius, then combine the wheel speeds in their mounted order and directions to estimate the three velocity components in the chassis frame. Integration first accumulates heading from angular velocity. It then rotates planar velocity into the odometry frame to integrate position. The same callback publishes odometry and TF with a shared timestamp and pose. The current odometry integration takes wheel speeds as its input, and IMU orientation is published separately. [Mecanum odometry implementation](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/sensor04_odom_kc/src/odom_mecX4.cpp)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "d245dc8d3a3821bbc332d0b47dd6f24e82209837d67b9cf6e384ad9003c31d75": {
       "normalizationVersion": 1,
       "sourceHash": "a8a5e71bbeab2becd29ec02b2277e8ddb2e3d0d4de18704e915acf14656cb188",

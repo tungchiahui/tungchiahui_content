@@ -743,6 +743,20 @@
         "costUsd": 0.000055
       }
     },
+    "fcad01f87432c83097d1d944fcc685e6f6d9cf473c5d797e6f66bd8ba08e93b0": {
+      "normalizationVersion": 1,
+      "sourceHash": "70102767fbd519a8f8e905f2c64251e22d7916fbdca47cf6f98d90106f80e4a2",
+      "contextFingerprint": "f281527475ac9a3b7bc35a9798ca8746a6bd84f05608be076400371c87f9e970",
+      "sourceText": "板级代码配置 CAN 接收，反馈模块将报文中的转速和编码器角度更新到对应电机的状态，再由底盘任务读取这些状态。编码器跨零时维护累计角度，给位置环提供连续反馈。这样排查单轮异常时，可以依次核对电机反馈、目标值和控制输出，确定问题在哪一层。 [CAN 反馈处理源码](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/ER/applications/Src/CAN_receive.c)",
+      "translatedText": "The board support code configures CAN reception. The feedback module updates each motor’s state from the speed and encoder angle in its messages, and the chassis task reads that state. The code tracks accumulated angle across encoder wraparound to give the position loop continuous feedback. When one wheel behaves unexpectedly, the motor feedback, target, and control output provide three points to check. [CAN feedback handling source](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/ER/applications/Src/CAN_receive.c)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "fcafa8ebb08639d3f40f4b946ab07144d9101fb1f1ce0fc60708b4e4086df8ec": {
       "normalizationVersion": 1,
       "sourceHash": "4be8eccb368e9b8578e9080d62835b8374d3c853dfd02c80228b35d1939f8d6f",

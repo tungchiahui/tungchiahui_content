@@ -281,6 +281,20 @@
         "costUsd": 0.000054
       }
     },
+    "7b4402eacd88e2d61b549dd59703cffb0dbfb4bacf91956974db57feb4d316e6": {
+      "normalizationVersion": 1,
+      "sourceHash": "ab689b9eec5830033388a8211ab491ac02a6291e156218c760ed885c20170fe4",
+      "contextFingerprint": "5bc6850e6f39380688b0b1516daca1d634fa0b0f3b9df50d4ebef1c5d8bc0d8b",
+      "sourceText": "航向状态记录零点和跨周圈数，便于把 IMU 的角度读数转换成连续航向。主动转向时，程序更新航向参考，随后用新的参考维持车头方向。归档中的 RR 实现对小于 2.5° 的航向误差关闭补偿，避免微小漂移持续修正轮速。PID 实现也分别限制积分项和输出，控制饱和时的积分累积。 [PID 源码](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/RR/applications/Src/pid.c)",
+      "translatedText": "The heading state tracks a zero offset and a wrap count to turn the IMU reading into a continuous heading. During a commanded turn, the reference updates so the chassis can hold its new heading afterward. In the archived RR implementation, heading correction is suppressed for errors below 2.5° to avoid continuously adjusting wheel speed for small deviations. The PID code also clamps the integral term and the output separately to limit integral buildup during saturation. [PID source](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/RR/applications/Src/pid.c)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "7b55baa985c0e92b857852a183a4126abf409adfc9520a9713a63d8366784e54": {
       "normalizationVersion": 1,
       "sourceHash": "5783f7ac0b97d1b68da3580166f88cfd13803eaa82dda3924bb83668a8888e60",

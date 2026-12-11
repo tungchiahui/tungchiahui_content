@@ -421,6 +421,20 @@
         "costUsd": 0.000065
       }
     },
+    "495e94228a1696a9edd4e042a39e8973c205f137999298e388fed4a31905af57": {
+      "normalizationVersion": 1,
+      "sourceHash": "ad22aeaa1caa42c63beb48987a94577ebd9b824e8ea8e7db2726cea05a93236c",
+      "contextFingerprint": "0eb76f64d7d6a99fa298b1e665fb3387dbacc30634703778321ce59bfebe2c2e",
+      "sourceText": "里程计和重定位承担不同的职责。前者连续估计车体运动，后者将已配准的当前点云与先验点云地图匹配，发布地图坐标系对里程计坐标系的修正。联调时会分别关注这两路输出。车体短时间的运动估计和在整张地图上的位置对齐，可以据此独立检查。 [点云重定位模块](https://github.com/tungchiahui/ysu2026_rm_sentry/tree/12b4394cdb813083b9aee84bc018016fa1204e31/src/pb2025_sentry_nav/small_gicp_relocalization)",
+      "translatedText": "Odometry continuously estimates local motion. Relocalization matches the registered live point cloud to the prior point-cloud map and publishes a correction between the map and odometry frames. Looking at these outputs separately makes it possible to check local motion and alignment to the overall map independently. [Point-cloud relocalization module](https://github.com/tungchiahui/ysu2026_rm_sentry/tree/12b4394cdb813083b9aee84bc018016fa1204e31/src/pb2025_sentry_nav/small_gicp_relocalization)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "49604332c6448460d116b7f7ef51294bf7a23384b74ae7751709efbad826ceda": {
       "normalizationVersion": 1,
       "sourceHash": "59565ebed7f93e204e9e58480160b3d296079db1e205841203c77f41e838bf5a",

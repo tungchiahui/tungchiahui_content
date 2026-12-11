@@ -925,6 +925,20 @@
         "costUsd": 0.000189
       }
     },
+    "e7dfdbfeb1adc1eb051f8bee58bd34a93f7f57673c224d437677e0e4f4c56187": {
+      "normalizationVersion": 1,
+      "sourceHash": "9e7129b7990da575a267dbc82042c2454a0cf63f33526e67352d38fefd0ef65f",
+      "contextFingerprint": "4600aedf70d3729a6e72e7da6f7614ae65d3748680c51c2203ffb2fd5ce72707",
+      "sourceText": "仓库交付了 ROS 2 Jazzy 工作区、二维地图样例、机器人模型，以及实车和仿真的启动配置。导航链路可以分段调试。先建立稳定的底盘速度反馈与 TF，再检查扫描和地图是否对齐，最后验证规划与速度指令。实车建图界面也保留在项目封面里，能和源码中的建图、定位配置相互对照。",
+      "translatedText": "The repository includes a ROS 2 Jazzy workspace, a sample 2D map, robot models, and launch configurations for hardware and simulation. The navigation chain can be checked in stages. First establish chassis velocity feedback and TF, then check scan alignment against the map, and finally verify planning and the commanded velocity. The project cover shows mapping on the real robot alongside the mapping and localization configurations available in the code.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "e7e02357cf9c3957178853868fc280eb380f3e1927c14a8c5bfcadbfcc48c472": {
       "normalizationVersion": 1,
       "sourceHash": "6b26a89d55da32601af1dbbbc5738f5476c2448f1bd4133a3fec302cce1cc778",

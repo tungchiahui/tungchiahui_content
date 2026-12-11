@@ -771,6 +771,20 @@
         "costUsd": 0.000061
       }
     },
+    "20eade0814c6ec3fcb4ef4a7cb186c24a97827c3e05ad5c064aa136600471144": {
+      "normalizationVersion": 1,
+      "sourceHash": "642a192c8a494838dec593761ec4faaf56e33a3cd0f8be96172dacd9ea7a08c6",
+      "contextFingerprint": "0294993fa519ad9fb0d19f14a2595145abee474d1bec4d031c8360f48d07ec7c",
+      "sourceText": "建图和已有地图导航共用同一套底盘与雷达接口。SLAM Toolbox 读取激光扫描并使用轮式里程计提供的坐标关系，生成二维地图。导航时，由 AMCL 根据扫描与已有地图估计全局位置并广播 `map` 到 `odom` 的校正。这样短程运动由底盘里程计提供，地图定位持续校正累计漂移。 [AMCL 参数配置](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/nav04_amcl_localization/params/amcl.yaml)",
+      "translatedText": "Mapping and navigation on a saved map share the chassis and LiDAR interfaces. SLAM Toolbox reads laser scans and uses the transforms provided by wheel odometry to generate a 2D map. For navigation, AMCL estimates the global position by comparing scans with the saved map and broadcasts the correction from `map` to `odom`. Chassis odometry provides short-term motion, and map localization corrects accumulated drift. [AMCL parameters](https://github.com/tungchiahui/CyberRobot_ROS2_Jazzy_WS/blob/557c837f8b4dd94afd1698ce632513bf7fa45972/src/nav04_amcl_localization/params/amcl.yaml)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "20efce4e706c971e4d2e7511a65c2c40f9b1c0ebe1d9c65c1a421de531ff1785": {
       "normalizationVersion": 1,
       "sourceHash": "1e4d0a46664fda004732b936c08b09bbcf69a2515703acae4dca14c38e834614",

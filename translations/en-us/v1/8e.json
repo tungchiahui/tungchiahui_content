@@ -337,6 +337,20 @@
         "costUsd": 0.000105
       }
     },
+    "8e430c2745c53df782f83f06b8d969bb9051506b67e3e238da0e0722b7b882bf": {
+      "normalizationVersion": 1,
+      "sourceHash": "5121a0ab6799038175f1926b7f0dd86c875b12a12227c00b78b11580d3fd2d1a",
+      "contextFingerprint": "b6226321804ca0e3c3b8aa4b29fcf74ee62c87edb0aa57767cc71d2cdd6b2b27",
+      "sourceText": "RR 的麦克纳姆底盘将前进、横移和旋转指令分配给四个轮子，再把基于 IMU 的航向修正叠加到各轮目标速度上。航向环处理车体朝向偏差，速度环负责跟踪各轮的最终目标。 [RR 底盘控制源码](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/RR/applications/Src/chassis_api.c)",
+      "translatedText": "The RR mecanum chassis distributes forward, lateral, and rotational commands across four wheels, then incorporates the heading correction from the IMU into each wheel’s target speed. The heading loop corrects chassis orientation, and the speed loops track the final wheel targets. [RR chassis control source](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/RR/applications/Src/chassis_api.c)",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "8e4501bae13b1df78e1aa0938d42e4172b9f66e6eb4b15cba1802bca9d230d75": {
       "normalizationVersion": 1,
       "sourceHash": "86f70524f4075d2c84c8a7f5ea33f74769a31709546c7bdc7f49e072725007ba",

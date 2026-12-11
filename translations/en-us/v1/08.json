@@ -1,6 +1,20 @@
 {
   "schemaVersion": 1,
   "entries": {
+    "080474bb077bb0225dca610282c208f060a0ee3d32f38d2b4b262a550dbc67f9": {
+      "normalizationVersion": 1,
+      "sourceHash": "3cfdb3595a2cafb793a528400acae1644d4b774d359204a24ad07038d28818aa",
+      "contextFingerprint": "e69267391fc6d8e62bae598ccd9efeb819745c15edfcdb69f6a13398a26cefa6",
+      "sourceText": "传感器侧保留了单雷达输入，也加入了 Livox Mid-360 与 Agras 版 Mid-360 的双雷达融合。融合放在里程计输入之前，诊断可以查看两路点云的对齐、时钟状态和当前输出来源。这样在地图表现异常时，可以先判断问题是否来自点云输入。",
+      "translatedText": "The sensor stack supports one LiDAR and also has a fusion path for a Livox Mid-360 and an Agras Mid-360. Fusion runs before odometry, and diagnostics report point-cloud alignment, clock status, and the active output source. This helps identify input problems when a map looks wrong.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "0806b8a2bd9c6a5527df7ad540ed13479ec8aef5e6dc6b2a51efcfb58fd1d434": {
       "normalizationVersion": 1,
       "sourceHash": "a9ed049b230baaf2d810ae171abd77161b5d6bf64e55d449d0d2c8aea072c9f9",
