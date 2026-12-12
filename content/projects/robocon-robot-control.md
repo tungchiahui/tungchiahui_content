@@ -7,7 +7,7 @@ project:
   order: 20
   status: completed
   period: 2022-06/2023-07
-  cover: https://cdn.sdutvinci.cn/site-assets/images/cooporate-34c74ea5.webp
+  cover: https://cdn.tungchiahui.cn/tungwebsite/assets/images/undate/2026/12/12/1797084109350-dac59e21.webp
   code: https://github.com/SDUTVINCI/ROBOCON_VINCI/tree/main/0.Historical_ROBOCON/2023ROBOCON
   demo: null
   video: null
