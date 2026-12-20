@@ -344,6 +344,44 @@ timeout
 
 这里的重点不是循环本身，而是超时基准用 `steady_clock`。这类写法在定时器、串口读取超时、网络等待超时里非常常见。
 
+## duration 的周期参数及 std::ratio
+
+`std::chrono::duration<Rep, Period>` 的 Rep 是计数表示类型，Period 是以秒为基准的编译期有理数，例如 std::milli = ratio<1,1000>。count() 只是计数，不能脱离 Period 把所有值都当作秒。std::ratio_divide 可以计算两个周期的比例；clock_sync 中利用类似方法把纳秒转换为目标时钟的 tick。
+
+C++14 的时长字面量需要启用 std::chrono_literals。对于整数 duration，duration_cast 缩小单位时可能截断；转换前还要分析计数溢出，不能无条件认为 duration_cast 是范围检查。
+### 补充示例 6：自定义 100Hz 计时单位与周期比例（C++14）
+
+```cpp
+#include <chrono>
+#include <iostream>
+#include <ratio>
+
+int main()
+{
+    using namespace std::chrono_literals;
+    using Tick = std::chrono::duration<int, std::ratio<1, 100>>;
+    using TickNs = std::ratio_divide<Tick::period, std::nano>;
+    static_assert(TickNs::num == 10000000 && TickNs::den == 1,
+                  "one tick equals 10 ms");
+
+    Tick ticks(3);
+    auto ms = std::chrono::duration_cast<std::chrono::milliseconds>(ticks);
+    std::cout << ms.count() << "\n";
+    auto interval = 2s + 500ms;
+    std::cout << std::chrono::duration_cast<std::chrono::milliseconds>(interval).count() << "\n";
+    return 0;
+}
+```
+
+**运行结果**：
+
+```text
+30
+2500
+```
+
+100 Hz 每 tick 为 10 ms；ratio_divide 在编译期计算单位关系。转换大的时间戳时仍要验证目标表示类型范围。
+
 ## 常见错误
 
 **错误 1：忘记 `using namespace std::chrono_literals` 或者 `using namespace std::chrono` 导致字面量不识别**
