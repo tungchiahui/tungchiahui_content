@@ -5,9 +5,9 @@ visibility: public
 
 ## 本节解决什么问题
 
-有些计算在编译时就已经知道结果，但如果用普通函数，却要等到运行时才计算——浪费了 CPU 时间。此外，某些场景（数组大小、模板参数、static_assert）必须使用编译期常量，普通变量做不到。
+数组边界、非类型模板实参和 `static_assert` 等场景会要求常量表达式。普通函数即使能被编译器优化成一个固定结果，也不一定能用于这些场景。
 
-`constexpr` 让函数和变量在**编译期就能求值**，把运行时开销转移到编译期，还能用在"必须编译期常量"的地方。
+`constexpr` 让我们把符合条件的计算用在常量表达式中。同一个 `constexpr` 函数也可以处理运行时才收到的数据。
 
 ## 这个特性是什么
 
@@ -57,8 +57,8 @@ consteval int cube(int n)
 |:---|:---|:---|
 | 含义 | 变量不可修改 | 变量或函数可在编译期求值 |
 | 初始化 | 可在运行时初始化 | 必须在编译期初始化 |
-| 函数 | 只能修饰成员函数 | 函数可在编译期执行 |
-| 用途 | 防止变量被修改 | 编译期计算，提高效率 |
+| 函数 | 放在参数列表后面，限定非静态成员函数对对象的访问 | 满足条件时函数调用可用于常量表达式 |
+| 用途 | 防止变量被修改 | 在要求常量表达式的地方进行计算 |
 | 示例 | `const int x = get_value();` | `constexpr int x = 5 * 3;` |
 
 ## constexpr、consteval、constinit 的区别
@@ -69,7 +69,7 @@ consteval int cube(int n)
 |:---|:---|:---|
 | `constexpr` | 可以在编译期求值，也可以在运行期调用 | 通用编译期函数、常量表达式 |
 | `consteval` | 必须在编译期求值 | 生成编译期 ID、编译期校验 |
-| `constinit` | 保证静态对象在编译期初始化，但对象不一定是 const | 避免全局变量动态初始化顺序问题 |
+| `constinit` | 要求静态或线程存储期变量静态初始化，对象仍可修改（除非另有只读限定） | 避免全局变量动态初始化顺序问题 |
 
 一句话区分：`constexpr` 偏"能不能算"，`consteval` 偏"必须现在算"，`constinit` 偏"初始化时机必须早"。
 
@@ -381,11 +381,71 @@ int main()
 
 实际写头文件时要保持所有翻译单元中的 inline 定义一致；本完整例程以单一源文件演示语法。协议长度上限应结合真实线格式验证。
 
+## 工程里常见的关键字组合
+
+先看声明的位置，再把每个关键字分开读。比如 `static` 写在类里、函数体内和命名空间里，关注的问题各不相同。
+
+| 常见写法 | 怎么理解 |
+| --- | --- |
+| 函数内 `static const int limit = read_limit();` | 首次执行到声明时完成动态初始化，后续调用保留该值，初始化可以在运行期完成 |
+| 类内 `static constexpr int channels = 4;` | 类共享的编译期常量，C++17 起隐含 `inline` |
+| 命名空间内 `static inline int read()` | 内部链接的内联函数，头文件中每个翻译单元各自有一份 |
+| 命名空间内 `inline constexpr int capacity = 64;` | C++17 起适合在头文件中定义跨翻译单元共享的常量 |
+| 类内 `inline static constexpr int size = 8;` | 和 `static constexpr` 的效果相同，显式写出 `inline` |
+| `const volatile unsigned* status` | 通过指针只读，读取时要按易变对象访问 |
+| `extern const int version;` | 声明外部常量，在一个包含此声明的源文件中定义 |
+| 函数内 `static thread_local int count = 0;` | 每个线程各自保留自己的计数 |
+| `virtual int read() const noexcept = 0;` | 常成员函数、纯虚接口，异常不能逃出 |
+| `virtual ~Device() = default;` | 虚析构函数，由编译器生成默认实现 |
+| `explicit constexpr Length(int n)` | 限制隐式转换，允许在常量表达式中构造 |
+| `constexpr int bytes() const noexcept` | 可以参与常量求值，也能通过常对象调用，保证异常不逃出 |
+
+注意，`static inline` 放在类内修饰函数时，`static` 表示它没有隐含的 `this`。`static` 和 `virtual` 不能同时修饰同一个成员函数。
+
+### 工程示例 1：把帧长写成一个明确的类型（C++17）
+
+```cpp
+#include <iostream>
+
+class Length
+{
+public:
+    static constexpr unsigned overhead = 7;
+    explicit constexpr Length(unsigned n) : payload_(n) {}
+    constexpr unsigned bytes() const noexcept
+    {
+        return payload_ + overhead;
+    }
+
+private:
+    unsigned payload_;
+};
+
+int main()
+{
+    constexpr Length payload(10);
+    static_assert(payload.bytes() == 17, "wrong frame size");
+    static_assert(noexcept(payload.bytes()), "unexpected exception");
+    std::cout << payload.bytes() << '\n';
+    return 0;
+}
+```
+
+**运行结果**
+
+```text
+17
+```
+
+假设帧头、长度、命令、校验和帧尾共占 7 字节。`Length payload(10)` 明确指定负载长为 10，`explicit` 会阻止 `Length payload = 10;` 这种隐式转换。构造函数和 `bytes()` 都支持常量求值，所以可以直接用 `static_assert` 检查结果。
+
+把输入换成运行时收到的长度，去掉局部变量的 `constexpr` 和依赖该值的编译期断言，就能调用同一套函数。处理外部输入还应先检查上限，避免长度相加发生无符号回绕。
+
 ## 小结
 
 - `constexpr` 变量必须在编译期确定，可以用作数组大小、模板参数等。
-- `constexpr` 函数可以在编译期执行（参数也都是 constexpr 时）。
-- `constexpr` 函数也可以运行期调用；`consteval` 才是必须编译期调用。
+- 能否进行常量求值取决于实参和实际执行的操作。把结果用于 `static_assert` 等场景时，编译器必须验证它是常量表达式。
+- 普通运行时流程也能调用 `constexpr` 函数。C++20 的 `consteval` 用于要求立即求值的函数。
 - `const` 强调"不可修改"，`constexpr` 强调"编译期求值"。
 - C++17 起 lambda 可以用 `constexpr`。
 - `static_assert` + constexpr 函数 = 编译期安全网。
