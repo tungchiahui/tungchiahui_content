@@ -3,15 +3,18 @@ title: "constexpr"
 visibility: public
 ---
 
-## 本节解决什么问题
+## constexpr 是干什么用的
 
-数组边界、非类型模板实参和 `static_assert` 等场景会要求常量表达式。普通函数即使能被编译器优化成一个固定结果，也不一定能用于这些场景。
+`constexpr` 来自 **constant expression（常量表达式）**。想象一个串口协议包，最多装 64 字节数据，固定开销 7 字节。写接收程序时有两个容易混淆的长度。
 
-`constexpr` 让我们把符合条件的计算用在常量表达式中。同一个 `constexpr` 函数也可以处理运行时才收到的数据。
+- **缓冲区容量**在编译程序时就能算出，64 + 7 = 71。可以写 `constexpr int capacity = 64 + 7;`，再写 `unsigned char buffer[capacity];`。
+- **本次实际收到的负载字节数**要等程序运行以后才能知道。假设 `read_payload_size()` 返回本帧的负载字节数。若只想保存当前读数，可以写 `const int received = read_payload_size();`。即使这次负载恰好是 64 字节，编译时也不能预先知道设备会发多少。
 
-## 这个特性是什么
+`constexpr` 写在变量上，要求初始化满足常量表达式的规则。写在函数上，表示满足条件时这个函数能参与常量求值。比如定义 `constexpr int bytes(int n) { return n + 7; }`，就能写 `constexpr int capacity = bytes(64);`，也可以在运行时调用 `bytes(received)` 计算这一帧的总长度。
 
-`constexpr` 声明一个变量或函数可以在编译期求值。从 C++11 开始引入，后续标准不断增强。
+试着只去掉 `bytes` 函数前的 `constexpr`。即便函数只做一次加法，`constexpr int capacity = bytes(64);` 也无法通过编译，因为这里要求常量表达式。普通的 `int length = bytes(64);` 仍然能用。
+
+## 不同标准支持哪些写法
 
 | C++ 版本 | 支持 |
 |:---|:---|
@@ -85,14 +88,16 @@ int main()
     constexpr int size = 10;        // 编译期常量
     int arr[size];                  // ✅ 可以用作数组大小
 
-    const int runtime_size = size;  // const 可以用编译期常量初始化
-    int arr2[runtime_size];         // ✅ 也可以用作数组大小（因为初始化值是 constexpr）
+    const int fixed_size = size;  // const 可以用编译期常量初始化
+    int arr2[fixed_size];         // ✅ 也可以用作数组大小（因为初始化值是 constexpr）
 
     int n = 5;
     // constexpr int s2 = n;        // ❌ n 是运行时变量，不能初始化 constexpr
     const int s3 = n;               // ✅ const 可以在运行时初始化
     // int arr3[s3];                // ❌ s3 不是编译期常量，不能用作数组大小
 
+    static_assert(sizeof(arr) == sizeof(arr2), "array sizes must match");
+    (void)s3;
     std::cout << "size = " << size << "\n";
 
     return 0;
@@ -239,6 +244,8 @@ square(5) = 25
 square(7) = 49
 ```
 
+示例中 `constexpr auto square` 把 Lambda 对象声明成常量表达式变量，参数列表后的 `constexpr` 修饰它的调用运算符。C++17 起，这个简单的 Lambda 即使删掉第二个 `constexpr` 也符合常量求值的条件，`constexpr int result = square(5);` 仍能通过编译。
+
 ### 示例 5：在示例 4 基础上，constexpr 可以运行期调用，consteval 不行
 
 ```cpp
@@ -290,7 +297,7 @@ c = 36
 | 示例 1 | constexpr vs const | `constexpr int size = 10;`、数组大小 | constexpr 必须编译期初始化，可以用作数组大小 | const 可以在运行时初始化，不保证编译期 |
 | 示例 2 | constexpr 函数 | 循环在 constexpr 函数中 | 同一个函数可编译期调用也可运行时调用 | 编译期调用时所有参数也必须是编译期常量 |
 | 示例 3 | constexpr 用于 static_assert | `static_assert()` | 编译期检查，不通过直接编译失败 | static_assert 的参数必须是编译期常量 |
-| 示例 4 | constexpr lambda | `constexpr auto f = [](int x) constexpr {...};` | lambda 也能编译期求值 | C++17 起支持，两个 constexpr 都要写 |
+| 示例 4 | constexpr lambda | `constexpr auto f = [](int x) constexpr {...};` | lambda 也能编译期求值 | 第一个限定变量，第二个限定调用运算符。本例第二个可以省略 |
 | 示例 5 | constexpr vs consteval | `consteval` | consteval 函数只能编译期调用 | C++20 才有 consteval |
 
 ## 常见错误
