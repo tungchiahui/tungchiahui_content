@@ -13,11 +13,11 @@ visibility: public
 
 ## C++ 标准版本
 
-std::pair 在 C++98 已有；std::tuple、make_tuple、按下标 get 的 pair 支持属于 C++11；C++14 可按唯一类型 get；C++17 支持结构化绑定和类模板参数推导。
+`std::pair` 在 C++98 已有；`std::tuple`、make_tuple、按下标 get 的 pair 支持属于 C++11；C++14 可按唯一类型 get；C++17 支持结构化绑定和类模板参数推导。
 
 ## 需要的头文件
 
-<utility> 提供 pair、make_pair；<tuple> 提供 tuple、make_tuple、tie、get。
+`<utility>` 提供 pair、make_pair；`<tuple>` 提供 tuple、make_tuple、tie、get。
 
 ## 基本语法
 
@@ -133,7 +133,7 @@ int main()
 200, 300
 ```
 
-按值绑定复制 tuple；引用绑定借用原 tuple。后续 std::apply 一节还会介绍如何把它的元素作为函数参数展开。
+按值绑定复制 tuple；引用绑定借用原 tuple。后续 `std::apply` 一节还会介绍如何把它的元素作为函数参数展开。
 
 ## 运行结果
 
@@ -151,7 +151,7 @@ int main()
 
 **错误 1：把 get 的下标写成运行期变量**
 
-std::get<i> 的 i 必须编译期确定。若元素为同一类型且需要动态下标，使用 array/vector。
+`std::get<i>` 的 i 必须编译期确定。若元素为同一类型且需要动态下标，使用 array/vector。
 
 **错误 2：把 tie 返回结果保存到对象销毁之后**
 
@@ -165,7 +165,7 @@ tie 只保存引用，原对象必须在访问时仍然有效。
 
 1. 两个临时结果适合 pair，多种固定类型适合 tuple。
 2. 公共协议和位姿数据优先选择有意义的字段名。
-3. 配合结构化绑定和 std::apply 减少手写 get。
+3. 配合结构化绑定和 `std::apply` 减少手写 get。
 
 ## 小结
 

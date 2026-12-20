@@ -351,7 +351,8 @@ int y = square(n);  // ✅ 这是运行期调用，不是编译期调用
 
 在多个源文件共用的头文件中，C++17 常用 `inline constexpr` 定义编译期常量：相同且满足 ODR 规则的 inline 变量定义可以出现在多个翻译单元中，并表示同一个实体。inline 并不是要求编译器将代码展开。
 
-C++14 引入变量模板，可以按模板参数定义一个编译期常量；C++17 可配合 inline constexpr。Serial_Pack 中的 payload_size<T...> 和支持类型白名单就是类似的设计。static_assert 在编译期检查条件，失败时阻止编译。
+C++14 引入变量模板，可以按模板参数定义一个编译期常量；C++17 可配合 inline constexpr。Serial_Pack 中的 `payload_size<T...>` 和支持类型白名单就是类似的设计。static_assert 在编译期检查条件，失败时阻止编译。
+
 ### 补充示例 6：定义编译期常量及容量变量模板（C++17）
 
 ```cpp

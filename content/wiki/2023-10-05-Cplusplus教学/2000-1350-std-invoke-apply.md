@@ -9,15 +9,15 @@ visibility: public
 
 ## 这个特性是什么
 
-std::invoke 按规则调用可调用对象及成员指针；std::apply 将 tuple-like 的元素按下标展开为参数，再执行调用。它们非常适合回调适配与协议解包。
+`std::invoke` 按规则调用可调用对象及成员指针；`std::apply` 将 tuple-like 的元素按下标展开为参数，再执行调用。它们非常适合回调适配与协议解包。
 
 ## C++ 标准版本
 
-C++17 引入 std::invoke 和 std::apply；C++23 有进一步通用化及 invoke_r。
+C++17 引入 `std::invoke` 和 `std::apply`；C++23 有进一步通用化及 invoke_r。
 
 ## 需要的头文件
 
-<functional> 提供 invoke；<tuple> 提供 apply；<utility> 提供 forward。
+`<functional>` 提供 invoke；`<tuple>` 提供 apply；`<utility>` 提供 forward。
 
 ## 基本语法
 
@@ -109,7 +109,9 @@ int main()
 1
 ```
 
-apply 对 tuple 展开调用，避免手写 get<0>、get<1>。Serial_Pack 在 Dispatch 中先用 apply 解包字段，再用 apply/invoke 调用 handler。
+在本例里，`std::apply(handler, values)` 相当于 `std::invoke(handler, std::get<0>(values), std::get<1>(values))`。本例为了演示返回值，回调返回了 `id`。
+
+读 [Serial_Pack 的 handle_with_arguments](https://github.com/tungchiahui/Serial_Pack/blob/4f8601de511bfe900f024ea1a151d4e3ffa0b05c/source/wire_protocol/include/wire_protocol/protocol.hpp#L412-L432) 时注意两次 `std::apply` 的先后关系。假设回调为 `void(std::uint8_t, std::uint16_t)`，则 `values` 中有两个初始值为零的整数。第一次展开把两个元素的引用交给 `unpack` 写入。只有返回 `true`，第二次展开才把这两个值传给返回 `void` 的业务回调。若把第一次展开中的 `auto&...` 改成 `auto...`，解包只会修改副本，业务回调收到的仍是初始值。
 
 ### 示例 3：用泛型 Lambda 遍历 tuple 回调（C++17）
 

@@ -9,7 +9,7 @@ visibility: public
 
 ## 这个特性是什么
 
-std::unordered_map 按哈希和键相等关系保存键值对，唯一键对应一个值。平均查找 O(1)，最坏 O(n)，与按键排序的 map 不同。
+`std::unordered_map` 按哈希和键相等关系保存键值对，唯一键对应一个值。平均查找 O(1)，最坏 O(n)，与按键排序的 map 不同。
 
 ## C++ 标准版本
 
@@ -17,7 +17,7 @@ C++11；C++17 有 try_emplace、insert_or_assign；C++20 有 contains。
 
 ## 需要的头文件
 
-<unordered_map>，字符串键另需 <string>。
+`<unordered_map>`，字符串键另需 `<string>`。
 
 ## 基本语法
 

@@ -9,15 +9,15 @@ optional 可以描述有值或无值，却未自带失败原因。解析数据�
 
 ## 这个特性是什么
 
-std::expected<T, E> 保存 T 类型成功结果或 E 类型错误。通过 std::unexpected<E> 表示错误；即使 T 和 E 类型相同，两条路径仍明确区分。
+`std::expected<T, E>` 保存 T 类型成功结果或 E 类型错误。通过 `std::unexpected<E>` 表示错误；即使 T 和 E 类型相同，两条路径仍明确区分。
 
 ## C++ 标准版本
 
-C++23；需要编译器和标准库同时提供 <expected>。本节完整例程使用 C++23，C++20 的 Serial_Pack 不直接依赖它。
+C++23；需要编译器和标准库同时提供 `<expected>`。本节完整例程使用 C++23，C++20 的 Serial_Pack 不直接依赖它。
 
 ## 需要的头文件
 
-<expected>。
+`<expected>`。
 
 ## 基本语法
 
@@ -89,7 +89,7 @@ true
 
 教学用的输入仅有两个 int，并非 Serial_Pack 的真实线协议。真实解析还需边界、CRC 等检查。
 
-### 示例 2：无成功数据时使用 expected<void, E>（C++23）
+### 示例 2：无成功数据时使用 `expected<void, E>`（C++23）
 
 ```cpp
 #include <expected>
@@ -123,7 +123,7 @@ true
 true
 ```
 
-没有业务返回值也可以用 expected<void, Error> 表示成功或明确失败。
+没有业务返回值也可以用 `expected<void, Error>` 表示成功或明确失败。
 
 ## 运行结果
 
@@ -134,7 +134,7 @@ true
 | 示例 | 重点 |
 |:---|:---|
 | 示例 1 | 解析命令并返回具体错误 |
-| 示例 2 | 无成功数据时使用 expected<void, E> |
+| 示例 2 | 无成功数据时使用 `expected<void, E>` |
 
 ## 常见错误
 
@@ -148,7 +148,7 @@ true
 
 **错误 3：只修改 CMake 到 C++23 就认为可用**
 
-旧标准库未实现 <expected> 时需要升级工具链；C++20 可用已有结果结构或兼容库。
+旧标准库未实现 `<expected>` 时需要升级工具链；C++20 可用已有结果结构或兼容库。
 
 ## 使用建议
 

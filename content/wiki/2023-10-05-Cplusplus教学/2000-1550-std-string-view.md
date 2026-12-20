@@ -9,7 +9,7 @@ visibility: public
 
 ## 这个特性是什么
 
-std::string_view 是非拥有的只读字符范围。通常保存起始地址和长度；构造、拷贝视图不复制字符。它与 std::span 类似，但提供字符串查找、截取操作。
+`std::string_view` 是非拥有的只读字符范围。通常保存起始地址和长度；构造、拷贝视图不复制字符。它与 `std::span` 类似，但提供字符串查找、截取操作。
 
 ## C++ 标准版本
 
@@ -17,7 +17,7 @@ C++17。
 
 ## 需要的头文件
 
-<string_view>；从 std::string 获取视图时使用 <string>。
+`<string_view>`；从 `std::string` 获取视图时使用 `<string>`。
 
 ## 基本语法
 
@@ -102,7 +102,7 @@ int main()
 motor:1
 ```
 
-输入作用域结束后，保存的 std::string 仍拥有数据。若保存的是 string_view，原字符串销毁或重新分配后访问将不安全。
+输入作用域结束后，保存的 `std::string` 仍拥有数据。若保存的是 string_view，原字符串销毁或重新分配后访问将不安全。
 
 ## 运行结果
 

@@ -7,6 +7,8 @@ visibility: public
 
 泛型库若不限制字段类型，错误往往出现在很深的模板实例化层。Serial_Pack 希望只接受白名单支持的线格式字段。
 
+**前置知识**　先熟悉模板参数推导和 `type_traits`。如果只写 C++20 新代码，可以直接看下面的约束示例，再对照上一节的 SFINAE。
+
 ## 这个特性是什么
 
 Concept 是命名的编译期约束。requires 子句将约束附加到模板；requires 表达式可以检测类型、表达式和其他条件。约束不满足的候选通常不会参与后续重载选择。
@@ -17,7 +19,7 @@ C++20。
 
 ## 需要的头文件
 
-<concepts> 提供标准 concepts；<type_traits> 可组合自定义条件。
+`<concepts>` 提供标准 concepts；`<type_traits>` 可组合自定义条件。
 
 ## 基本语法
 
@@ -113,7 +115,7 @@ int main()
 3
 ```
 
-花括号是复合要求，检查表达式是否合法及结果约束。requires 表达式不会执行 size。
+拆开看 `{ value.size() } -> std::convertible_to<std::size_t>;`。先检查能否对 `const T&` 调用 `size()`，再检查结果能否转换为 `std::size_t`。只提供非 `const` 的 `size()` 会在第一步失败，返回 `void` 则在第二步失败。整个检测不执行调用，也不保证返回的数字在业务范围内。
 
 ### 示例 3：约束参数包（C++20）
 
@@ -129,7 +131,7 @@ auto sum(T... values)
 }
 
 template<typename... T>
-    requires ((!std::is_const_v<T>) && ...)
+    requires ((std::integral<T> && !std::is_const_v<T> && !std::is_volatile_v<T>) && ...)
 void reset(T&... fields)
 {
     ((fields = T{}), ...);
@@ -153,7 +155,9 @@ int main()
 0, 0
 ```
 
-requires 的折叠条件约束每项都不是 const。真实解包还应排除 volatile 并限定支持的字段类型，如 Serial_Pack 所做。
+`reset(a, b)` 的条件对每个形参分别检查，再用逻辑与合并。把 `b` 改成 `const int`，第二项就会失败，整个重载不再可选。这里只接受可写、非 `volatile` 的整数，因而可以用 `T{}` 清零。
+
+对照 [FrameView::unpack](https://github.com/tungchiahui/Serial_Pack/blob/4f8601de511bfe900f024ea1a151d4e3ffa0b05c/source/wire_protocol/include/wire_protocol/protocol.hpp#L254-L270)，`WireField` 检查协议是否支持字段，`requires` 子句检查输出参数能否写入。即使这两关都通过，程序仍要在运行时比较收到的负载长度和预期长度。把这个判断放到 `static_assert` 中行不通，编译时还没有收到那一帧数据。
 
 ## 运行结果
 

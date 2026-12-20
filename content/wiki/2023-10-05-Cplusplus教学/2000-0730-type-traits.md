@@ -7,9 +7,11 @@ visibility: public
 
 泛型库常要在编译时判断一个类型能否被通信协议支持、是否带引用或 const，以及应该如何储存回调对象。直接手写每一种重载容易重复。
 
+**前置知识**　先看类模板偏特化和 `decltype`。读示例时先分清你要得到的是一个布尔值，还是一个新类型。
+
 ## 这个特性是什么
 
-type traits 是编译期类型信息工具。<type_traits> 中的模板可以返回 bool 常量或产生新的类型。它们不读取运行时对象，也不会因此改变原对象。
+type traits 是编译期类型信息工具。`<type_traits>` 中的模板可以返回 bool 常量或产生新的类型。它们不读取运行时对象，也不会因此改变原对象。
 
 ## C++ 标准版本
 
@@ -17,7 +19,7 @@ C++11 引入核心 type_traits；C++14 增加许多 _t 别名；C++17 增加 _v 
 
 ## 需要的头文件
 
-<type_traits>。
+`<type_traits>`。
 
 ## 基本语法
 
@@ -98,12 +100,20 @@ int main()
 array and pointer distinguished
 ```
 
-remove_cvref 保留数组形状，decay 则将数组转换成指针类型；不要混为一谈。
+按顺序看 `A = const int (&)[3]`。先去掉引用，得到含三个只读整数的数组。之后有两条常用路径。
+
+| 目标 | 用法 | 结果 | 保留的信息 |
+|:---|:---|:---|:---|
+| 匹配数组特化 | `std::remove_cvref_t<A>` | `int[3]` | 数组长度 3 |
+| 模拟按值传参 | `std::decay_t<A>` | `const int*` | 元素只读，长度已丢失 |
+
+再试一次普通函数类型 `using F = void(int);`。`std::remove_cvref_t<F&>` 仍是函数类型，`std::decay_t<F&>` 得到可以作为数据成员的函数指针 `void (*)(int)`。选择哪一种，取决于下一步需要匹配类型还是保存对象。
 
 ### 示例 3：按类型提取协议字段的数量（C++17）
 
 ```cpp
 #include <array>
+#include <cstddef>
 #include <iostream>
 #include <type_traits>
 
@@ -136,7 +146,7 @@ int main()
 1, 4
 ```
 
-类模板偏特化对数组类型使用不同规则。真实 wire_protocol 使用类似 Field 和 Traits 处理标量及 std::array。
+对照 [wire_protocol 的 Traits](https://github.com/tungchiahui/Serial_Pack/blob/4f8601de511bfe900f024ea1a151d4e3ffa0b05c/source/wire_protocol/include/wire_protocol/protocol.hpp#L43-L69)，假设收到 `const std::array<int, 4>&`。如果直接交给 `Field`，引用类型匹配不到示例中的数组偏特化，`count` 会是 1。先用 `std::remove_cvref_t` 得到 `std::array<int, 4>`，再查 `Field`，就能得到元素类型 `int` 和数量 4。`std::array` 是类类型，和示例 2 的内建数组不同，它按值传参时仍保留长度。
 
 ### 示例 4：type_identity 将类型信息传给模板（C++20）
 
@@ -173,7 +183,7 @@ int main()
 2
 ```
 
-type_identity<T> 只是包装类型信息，不需要构造一个 T 类型的对象。这里借助包装类型匹配出 tuple 参数包，和 Serial_Pack 的 handle_with_arguments 接口类似。type_identity_t<T> 在适当语境还可阻止对应参数参与模板推导；并非类型擦除。
+`type_identity<T>` 只是包装类型信息，不需要构造一个 T 类型的对象。这里借助包装类型匹配出 tuple 参数包，和 Serial_Pack 的 handle_with_arguments 接口类似。`type_identity_t<T>` 在适当语境还可阻止对应参数参与模板推导；并非类型擦除。
 
 ## 运行结果
 

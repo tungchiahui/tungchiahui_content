@@ -9,7 +9,7 @@ visibility: public
 
 ## 这个特性是什么
 
-<system_error> 将错误值和错误类别组织成 std::error_code；std::error_condition 表示可移植条件，std::system_error 是携带 error_code 的异常。默认 error_code 的值为 0，通常表示没有错误；布尔转换为 true 表示错误值非零。
+`<system_error>` 将错误值和错误类别组织成 `std::error_code`；`std::error_condition` 表示可移植条件，`std::system_error` 是携带 error_code 的异常。默认 error_code 的值为 0，通常表示没有错误；布尔转换为 true 表示错误值非零。
 
 ## C++ 标准版本
 
@@ -17,7 +17,7 @@ C++11。
 
 ## 需要的头文件
 
-<system_error>。
+`<system_error>`。
 
 ## 基本语法
 
