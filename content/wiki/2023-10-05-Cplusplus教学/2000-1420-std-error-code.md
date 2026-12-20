@@ -113,7 +113,7 @@ int main()
 true
 ```
 
-异常中保留结构化错误码，与只抛字符串不同。Serial_Pack 的 serial_transport 同时处理错误码及 system_error。
+捕获 `std::system_error` 后，可以用 `code()` 取得结构化错误码。串口通信中，异步读写回调可以直接检查 `std::error_code`，打开串口时抛出的 `std::system_error` 也可以交给同一个错误处理函数分析。
 
 ## 运行结果
 

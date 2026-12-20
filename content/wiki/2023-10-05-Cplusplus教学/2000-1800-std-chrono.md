@@ -392,7 +392,7 @@ int main()
 
 100 Hz 每个 tick 对应 10 ms，所以 3 个 tick 是 30 ms。若输入为 35 000 000 ns，换算成整数 tick 只能得到 3，余下 5 ms 会被舍去。
 
-对照 [clock_sync 的主机时间转换](https://github.com/tungchiahui/Serial_Pack/blob/4f8601de511bfe900f024ea1a151d4e3ffa0b05c/source/clock_sync/src/host/clock_sync_algorithm.cpp#L495-L531)，先用 `to_host_ns` 把 MCU 时间映射到主机单调时钟，再计算 `Clock::period / std::nano`。源码用 `static_assert` 要求每个 tick 对应整数纳秒，用 `std::in_range` 检查商能否装进 `Clock::rep`，失败时返回 `std::nullopt`。单独换算微秒和纳秒无法消除两台设备的时钟偏移。
+在上下位机时间同步中，先把 MCU 时间映射到主机单调时钟，再把纳秒换算成主机时钟的 tick。令 `Clock` 为 `std::chrono::steady_clock`，则 `std::ratio_divide<Clock::period, std::nano>` 表示每个 tick 对应多少纳秒。如果算法只支持整数纳秒周期，可用 `static_assert` 检查分母是否为 1。计算出 tick 数后，C++20 还可以用 `std::in_range<Clock::rep>` 检查目标整数类型能否容纳结果。仅换算单位无法消除两台设备的时钟偏移。
 
 ## 常见错误
 

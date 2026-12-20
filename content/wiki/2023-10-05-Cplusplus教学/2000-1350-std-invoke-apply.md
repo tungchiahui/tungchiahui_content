@@ -111,7 +111,7 @@ int main()
 
 在本例里，`std::apply(handler, values)` 相当于 `std::invoke(handler, std::get<0>(values), std::get<1>(values))`。本例为了演示返回值，回调返回了 `id`。
 
-读 [Serial_Pack 的 handle_with_arguments](https://github.com/tungchiahui/Serial_Pack/blob/4f8601de511bfe900f024ea1a151d4e3ffa0b05c/source/wire_protocol/include/wire_protocol/protocol.hpp#L412-L432) 时注意两次 `std::apply` 的先后关系。假设回调为 `void(std::uint8_t, std::uint16_t)`，则 `values` 中有两个初始值为零的整数。第一次展开把两个元素的引用交给 `unpack` 写入。只有返回 `true`，第二次展开才把这两个值传给返回 `void` 的业务回调。若把第一次展开中的 `auto&...` 改成 `auto...`，解包只会修改副本，业务回调收到的仍是初始值。
+串口协议包中经常用两次 `std::apply` 完成解包和分发。假设回调接收电机编号和转速，先准备 `std::tuple<std::uint8_t, std::uint16_t> values{};`。第一次展开时，用 `auto&...` 把两个元素交给解包函数写入。解包成功后，再用 `std::apply(handler, values)` 调用回调。若第一次写成 `auto...`，解包函数只会修改副本，回调收到的仍是两个零。
 
 ### 示例 3：用泛型 Lambda 遍历 tuple 回调（C++17）
 

@@ -75,7 +75,7 @@ int main()
 true, false
 ```
 
-这是简化的教学白名单，不是 Serial_Pack 真正的字段定义；固定宽度类型应由协议明确选择。
+这个例子把整数和 `float` 作为允许的字段类型。设计串口协议时还要明确每个字段的宽度和编码方式。例如，约定转速占两个字节时，可以选用 `std::uint16_t`，不要假设不同平台上的 `int` 一定等宽。
 
 ### 示例 2：remove_cvref 与 decay 的区别（C++20）
 
@@ -146,7 +146,7 @@ int main()
 1, 4
 ```
 
-对照 [wire_protocol 的 Traits](https://github.com/tungchiahui/Serial_Pack/blob/4f8601de511bfe900f024ea1a151d4e3ffa0b05c/source/wire_protocol/include/wire_protocol/protocol.hpp#L43-L69)，假设收到 `const std::array<int, 4>&`。如果直接交给 `Field`，引用类型匹配不到示例中的数组偏特化，`count` 会是 1。先用 `std::remove_cvref_t` 得到 `std::array<int, 4>`，再查 `Field`，就能得到元素类型 `int` 和数量 4。`std::array` 是类类型，和示例 2 的内建数组不同，它按值传参时仍保留长度。
+假设串口打包函数收到 `const std::array<int, 4>&`。直接把这个引用类型交给 `Field`，它匹配不到数组偏特化，`count` 会是 1。C++20 中可以先用 `std::remove_cvref_t` 得到 `std::array<int, 4>`，再查 `Field`，就能得到元素类型 `int` 和数量 4。`std::array` 是类类型，按值传参时仍保留长度。
 
 ### 示例 4：type_identity 将类型信息传给模板（C++20）
 
@@ -183,7 +183,7 @@ int main()
 2
 ```
 
-`type_identity<T>` 只是包装类型信息，不需要构造一个 T 类型的对象。这里借助包装类型匹配出 tuple 参数包，和 Serial_Pack 的 handle_with_arguments 接口类似。`type_identity_t<T>` 在适当语境还可阻止对应参数参与模板推导；并非类型擦除。
+`std::type_identity<T>` 可以传递类型信息，无需构造实际的 `T` 对象。串口协议包中可以用这种方式把回调的参数类型打包成 `std::tuple<Args...>`，交给解包函数推导出 `Args...`。本例的 `count` 就是从这组类型中取出参数个数。
 
 ## 运行结果
 
