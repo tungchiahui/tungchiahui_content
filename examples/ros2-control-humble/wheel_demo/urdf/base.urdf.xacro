@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<robot name="demo_base" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <link name="base_link"/>
+  <xacro:macro name="wheel" params="id x y">
+    <link name="${id}_link"/>
+    <joint name="${id}_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${id}_link"/>
+      <origin xyz="${x} ${y} 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+  </xacro:macro>
+  <xacro:wheel id="fl" x="0.085" y="0.093"/>
+  <xacro:wheel id="fr" x="0.085" y="-0.093"/>
+  <xacro:wheel id="rl" x="-0.085" y="0.093"/>
+  <xacro:wheel id="rr" x="-0.085" y="-0.093"/>
+
+  <xacro:macro name="interfaces" params="id">
+    <joint name="${id}_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+  <ros2_control name="FourWheels" type="system">
+    <hardware><plugin>wheel_demo/WheelSystem</plugin></hardware>
+    <xacro:interfaces id="fl"/>
+    <xacro:interfaces id="fr"/>
+    <xacro:interfaces id="rl"/>
+    <xacro:interfaces id="rr"/>
+  </ros2_control>
+</robot>

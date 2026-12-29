@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+project(wheel_demo)
+find_package(ament_cmake REQUIRED)
+find_package(hardware_interface REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+
+add_library(wheel_demo_hw SHARED src/system.cpp)
+target_compile_features(wheel_demo_hw PRIVATE cxx_std_17)
+target_include_directories(wheel_demo_hw PRIVATE include)
+ament_target_dependencies(wheel_demo_hw
+  hardware_interface pluginlib rclcpp rclcpp_lifecycle)
+pluginlib_export_plugin_description_file(hardware_interface plugin.xml)
+install(TARGETS wheel_demo_hw LIBRARY DESTINATION lib)
+install(DIRECTORY config launch urdf DESTINATION share/${PROJECT_NAME})
+ament_package()
