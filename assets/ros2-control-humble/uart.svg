@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="295" viewBox="0 0 760 295">
+<title>UART 传输时间与控制周期</title>
+<rect width="760" height="295" rx="16" fill="#f4f7fa"/>
+<g font-family="Noto Sans CJK SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#15334e" font-size="18">
+<text x="380" y="37" font-weight="700" font-size="23">71 字节反馈帧  /  115200 波特，8N1</text>
+<text x="145" y="78">0 ms</text><text x="425" y="78">4 ms</text><text x="705" y="78">8 ms</text>
+<text x="77" y="128">控制循环</text><text x="77" y="198">UART</text>
+<rect x="145" y="96" width="280" height="50" fill="#d9ebff"/><rect x="425" y="96" width="280" height="50" fill="#deefe9"/>
+<rect x="145" y="166" width="431.2" height="50" fill="#ffe2b9"/>
+<path d="M145 85V228M425 85V228M705 85V228" stroke="#52687f" stroke-dasharray="5 4" stroke-width="2"/>
+<text x="285" y="128">第 1 个周期</text><text x="565" y="128">第 2 个周期</text>
+<text x="285" y="198">正在接收</text><text x="500" y="198">6.16 ms 收齐</text>
+<text x="380" y="264">即使第 1 个周期开始时就收到起始位，也要到第 2 个周期才能收齐。</text></g></svg>
