@@ -1,26 +1,28 @@
 ---
-title: 2023全国大学生机器人大赛Robocon电控系统
+title: 全国大学生机器人大赛 Robocon 机器人电控系统
 visibility: public
 date: null
 project:
   featured: true
-  order: 20
+  order: 30
   status: completed
-  period: 2022-06/2023-07
+  period: 2022-09/2024-06
   cover: https://cdn.tungchiahui.cn/tungwebsite/assets/images/undate/2026/12/12/1797084109350-dac59e21.webp
   code: https://github.com/SDUTVINCI/ROBOCON_VINCI/tree/main/0.Historical_ROBOCON/2023ROBOCON
   demo: null
   video: null
-  tags: [STM32, FreeRTOS, CAN, PID, IMU]
+  tags: [C++, STM32, FreeRTOS, CAN, PID, IMU]
 ---
 
-在 2023 年 Robocon 赛季，我担任山东理工大学 Vinci 机器人队队长兼电控组组长，负责电控开发和研发协调。赛季工程包含 ER 舵轮和 RR 麦克纳姆两套底盘，均以 STM32、FreeRTOS 和 CAN 实现运动控制。
+作为山东理工大学 Vinci 机器人队队长兼电控组组长，我参与两届 Robocon 机器人研发，负责电控方案设计、技术分工和整机联调。基于 STM32 和 FreeRTOS 开发舵轮与麦克纳姆轮底盘控制系统，结合 IMU 反馈和串级 PID 实现全向移动与航向闭环控制。
 
 ## 个人职责
 
-我的工作集中在底盘控制、传感器与电机接口，以及整车联调。调试时可以沿着遥控输入、运动目标、传感器反馈和电机输出逐段排查，区分问题发生在运动解算、控制环还是通信接口。
+我协调机械与电控组的研发工作，负责底盘运动学建模与解算、电机驱动和传感器接入。我通过 UART 和 DMA 采集遥控器数据，用 CAN 总线控制多台电机，并用 C++ 重构了舵轮底盘控制程序。
 
-## 技术实现
+## 2023 赛季技术实现
+
+以下以已归档的 2023 赛季工程为例，分别介绍 ER 舵轮底盘和 RR 麦克纳姆轮底盘。文中的源码链接均指向该赛季。
 
 ### 实时任务与电机反馈
 
@@ -40,8 +42,8 @@ RR 的麦克纳姆底盘将前进、横移和旋转指令分配给四个轮子�
 
 航向状态记录零点和跨周圈数，便于把 IMU 的角度读数转换成连续航向。主动转向时，程序更新航向参考，随后用新的参考维持车头方向。归档中的 RR 实现对小于 2.5° 的航向误差关闭补偿，避免微小漂移持续修正轮速。PID 实现也分别限制积分项和输出，控制饱和时的积分累积。 [PID 源码](https://github.com/SDUTVINCI/ROBOCON_VINCI/blob/a05c2ae8a1f8f96dcbb7f6363ecbc1138238122a/0.Historical_ROBOCON/2023ROBOCON/RR/applications/Src/pid.c)
 
-## 项目成果
+## 整车联调与项目成果
 
-赛季结束后，两套底盘的固件工程随队伍仓库一起归档。归档保留了底盘任务、轮组解算、航向控制和板级 CAN 通信代码，可以对照查看两种底盘各自的控制链路。
+2023 赛季结束后，两套底盘的固件工程随队伍仓库一起归档。归档保留了底盘任务、轮组解算、航向控制和板级 CAN 通信代码，可以对照查看两种底盘各自的控制链路。
 
 两套实现可以沿相同的顺序联调。先核对电机编号、正反向和编码器读数，再检查整车前进、横移和转向，最后看转向结束后能否稳定维持航向。ER 额外关注舵轮过零和换向时的轮速变化，RR 则关注横移时四轮目标的符号与实际方向是否一致。这些检查把机械安装、传感器反馈和 PID 整定分开，方便在整车问题出现时定位原因。

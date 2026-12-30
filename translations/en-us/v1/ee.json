@@ -603,6 +603,20 @@
         "costUsd": 0.000071
       }
     },
+    "eea3807ce667a6814d13a05165733e1f833b3ca60d69a6c13c61d445fbed5a1b": {
+      "normalizationVersion": 1,
+      "sourceHash": "09b4dc80794dcf9e61a42323d9c19fb4b6a160bbbc10ec2a8238f2796b83c7d4",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "我用 MoveIt Task Constructor 将任务拆成接近目标、闭合夹爪、搬运和放置几个阶段。每个阶段都需要协调机械臂与夹爪的动作。例如，抓取时先让末端到达抓取位姿，再闭合夹爪，随后抬起物体并移向放置点。",
+      "translatedText": "I used MoveIt Task Constructor to coordinate the arm and gripper through approach, grasp, transport and placement. For example, the end effector reaches the grasp pose before the gripper closes. The arm then lifts the object and moves it to the drop-off point.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "eea3af959288b22a8b47f5d403698192a554bf7c9b96ea2202a1c0d06e0bdf1e": {
       "normalizationVersion": 1,
       "sourceHash": "4a2598ee4244470423fdf301fcc005cd53406e29459fd4853653c38d92543d03",

@@ -407,6 +407,20 @@
         "costUsd": 0.000073
       }
     },
+    "7a58d46da204513447c987ab643e51584ce6619928ac5d439ddda29999a6d180": {
+      "normalizationVersion": 1,
+      "sourceHash": "6272a9a3fca4eba5fe527132d2f788132471b236145e946646ef03bd64099c12",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "抓取过程中，机械臂需要先绕开障碍物，再沿指定方向靠近物体。我用 OMPL 在关节空间规划到预抓取位姿的路径，用笛卡尔路径规划控制末端接近和撤离的方向，并结合碰撞检测检查运动路径。",
+      "translatedText": "The arm must clear obstacles before approaching an object from a specified direction. I used OMPL to plan a joint-space path to a pre-grasp pose, then planned Cartesian paths for approach and retreat. I checked the paths for collisions.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "7a6074ffef6b67a27338974a003eb690a5a868430d322435a2d543e01a313182": {
       "normalizationVersion": 1,
       "sourceHash": "9e58528c53470803c50955d51bef31c89862b2f032d507fe28124293ec975962",

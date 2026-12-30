@@ -4,7 +4,7 @@ visibility: private
 date: null
 project:
   featured: false
-  order: 50
+  order: 60
   status: ongoing
   period: 2026-11/present
   cover: null

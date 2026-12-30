@@ -4,7 +4,7 @@ visibility: public
 date: null
 project:
   featured: true
-  order: 10
+  order: 40
   status: ongoing
   period: 2023-12/present
   cover: https://cdn.tungchiahui.cn/tungwebsite/assets/images/2023/12/30/image1821.webp
@@ -14,7 +14,7 @@ project:
   tags: [ROS2, SLAM, AMCL, NAV2, IMU, Gazebo, RViz2]
 ---
 
-这是一个面向室内环境的四轮麦克纳姆 AMR 自主导航项目。我负责底盘控制和导航开发，在 ROS 2 Jazzy 上接通串口底盘、轮式里程计与激光扫描，支持二维建图、已有地图上的定位和目标点导航。
+我负责室内四轮麦克纳姆 AMR 的底盘控制和自主导航开发，在 ROS 2 Jazzy 上接入串口底盘、轮式里程计和激光雷达，实现二维建图、AMCL 定位和 Nav2 目标点导航。
 
 ## 个人职责
 
