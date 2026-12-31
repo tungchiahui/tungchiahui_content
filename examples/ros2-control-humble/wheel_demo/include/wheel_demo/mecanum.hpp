@@ -7,6 +7,7 @@
 namespace wheel_demo {
 using Clock = std::chrono::steady_clock;
 using Speeds = std::array<double, 4>;
+inline constexpr double radius = 0.0375, lever = 0.085 + 0.093;
 struct TwistSample {
   double vx{}, vy{}, wz{};
   Clock::time_point received{};
@@ -18,8 +19,8 @@ inline Speeds targets(const TwistSample & cmd, Clock::time_point now,
       now - cmd.received >= std::chrono::milliseconds(300)) {
     return {};
   }
-  constexpr double r = 0.0375;
-  constexpr double k = 0.085 + 0.093;
+  constexpr double r = radius;
+  constexpr double k = lever;
   constexpr double limit = 20.0;  // rad/s, demo only
   const double x = cmd.vx, y = cmd.vy, z = k * cmd.wz;
   Speeds w{(x-y-z)/r, (x+y+z)/r, (x+y-z)/r, (x-y+z)/r};
