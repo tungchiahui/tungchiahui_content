@@ -1,0 +1,6 @@
+<library path="wheel_mecanum">
+  <class name="wheel_demo/MecanumController" type="wheel_demo::MecanumController"
+         base_class_type="controller_interface::ControllerInterface">
+    <description>Body twist to X-pattern wheel velocities</description>
+  </class>
+</library>
