@@ -1,5 +1,5 @@
 ---
-title: 全国大学生机器人大赛 Robocon 机器人电控系统
+title: 全国大学生机器人大赛 ROBOCON 机器人电控系统
 visibility: public
 date: null
 project:
@@ -11,14 +11,14 @@ project:
   code: https://github.com/SDUTVINCI/ROBOCON_VINCI/tree/main/0.Historical_ROBOCON/2023ROBOCON
   demo: null
   video: null
-  tags: [C++, STM32, FreeRTOS, CAN, PID, IMU]
+  tags: [C++, STM32, FreeRTOS, CAN, UART, DMA, PID, IMU]
 ---
 
-作为山东理工大学 Vinci 机器人队队长兼电控组组长，我参与两届 Robocon 机器人研发，负责电控方案设计、技术分工和整机联调。基于 STM32 和 FreeRTOS 开发舵轮与麦克纳姆轮底盘控制系统，结合 IMU 反馈和串级 PID 实现全向移动与航向闭环控制。
+作为山东理工大学 Vinci 机器人队队长兼电控组组长，我负责两届 ROBOCON 机器人的电控方案设计与整机联调。我基于 STM32 和 FreeRTOS 开发舵轮与麦克纳姆轮底盘控制系统，结合 IMU 反馈和串级 PID 实现航向闭环控制与运动纠偏。两届比赛共获个人及团体奖项 10 项，最高为国家级二等奖。
 
 ## 个人职责
 
-我协调机械与电控组的研发工作，负责底盘运动学建模与解算、电机驱动和传感器接入。我通过 UART 和 DMA 采集遥控器数据，用 CAN 总线控制多台电机，并用 C++ 重构了舵轮底盘控制程序。
+我协调机械与电控组的研发工作，负责两种全向底盘的运动学建模与解算、电机驱动和传感器接入。我用 UART 和 DMA 异步接收遥控器数据，减少控制任务等待数据的时间，通过 CAN 总线控制多台电机，并用 C++ 重构了舵轮底盘控制程序。
 
 ## 2023 赛季技术实现
 

@@ -141,6 +141,20 @@
         "costUsd": 0
       }
     },
+    "c120ee39511888d21dad5e42e1177762f669a24a80526e34801bba3e5114b60d": {
+      "normalizationVersion": 1,
+      "sourceHash": "1081bbfc11cd17e51238a86dc9bd9d96fbc03b138f3beb4352d00d54840bf875",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "我用 MoveIt Task Constructor 将分拣任务拆成接近目标、抓取、搬运和放置几个阶段。程序根据执行状态安排两臂和夹爪的动作。例如，机械臂到达抓取位姿后，夹爪闭合，随后机械臂抬起物体并移向放置点。",
+      "translatedText": "I used MoveIt Task Constructor to divide sorting into approach, grasp, transport and placement stages. The program uses execution feedback to sequence the arms and grippers. For example, once an arm reaches the grasp pose, its gripper closes and the arm lifts the object and moves it to the drop location.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "c12740b91910f0bafbbf21d4c1665d38b6c1908a87130117c62e50fb9a929172": {
       "normalizationVersion": 1,
       "sourceHash": "68c60f04499bdb74527435e4a37ca82c25d5b586a0940530a40d07fe73719bd5",

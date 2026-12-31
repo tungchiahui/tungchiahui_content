@@ -71,6 +71,20 @@
         "costUsd": 0.000063
       }
     },
+    "dc0b50bc180846c6ba73fae06ab18cb741f8ad86017fffc18f2f106ae07ab4a7": {
+      "normalizationVersion": 1,
+      "sourceHash": "f52df02483d802a474778942ab8edd187bb26a28e97d10d7cf72293295c09ead",
+      "contextFingerprint": "834501db58c91efece7fca7543f44ee8eb274494ef57d2ab17541b2d0431bc6f",
+      "sourceText": "我用 BehaviorTree.CPP 组织巡逻和目标点导航，通过 ROS 2 Action 下发任务并跟踪执行状态。行为树并行调度移动、云台扫描和底盘自旋，根据各任务的状态反馈判断是否继续执行，出现异常时可以中断任务。",
+      "translatedText": "I used BehaviorTree.CPP to organize patrols and waypoint navigation, and ROS 2 Action to dispatch tasks and track their progress. The behavior tree schedules movement, gimbal scans and chassis rotation in parallel. It uses feedback from each task to decide whether to continue and can interrupt tasks when an error occurs.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "dc0b7632acf80a36719f48ad20e7f78ac5a9ace7bed7c62b95d2028b3658274e": {
       "normalizationVersion": 1,
       "sourceHash": "9d2c004ca2403dcfd0bf734ecd5bc7b5d6b2d3ba400af2d631c9309b1e218bf8",

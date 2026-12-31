@@ -967,6 +967,20 @@
         "costUsd": 0.000069
       }
     },
+    "37d8388ed053e9ca513bf47f5b497239ecbe1d9a9e8efa43467190ee3b540ede": {
+      "normalizationVersion": 1,
+      "sourceHash": "7b7e94f150c0ddc6bd9b6a80b2af75f8e56fb2c93548ecb8ecfb222103be44b2",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "上下位机的时钟存在偏差，数据传输也需要时间。我在一次往返通信中分别记录两端的发送和接收时刻，用这四个时间戳估计通信延迟并补偿时钟偏差，让传感器数据与底盘反馈能按同一时间基准对齐。",
+      "translatedText": "The two devices have different clock offsets, and messages take time to travel between them. I recorded the send and receive times at both ends of a round trip. From these four timestamps, I estimated the communication delay and compensated for the clock offset to align sensor data and chassis feedback on a common timeline.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "37d902dafc35cfae1390ddaf23e8c7b8ada00dec7dc7f25e3f695e88b2037ed1": {
       "normalizationVersion": 1,
       "sourceHash": "e33e1c3700fe969f0214b432e9693fd90de38f668925e18f7e0ee7c70ac63700",

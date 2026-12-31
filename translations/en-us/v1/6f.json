@@ -547,6 +547,20 @@
         "costUsd": 0.000062
       }
     },
+    "6fbb6e9573f4f316a6749868fe3a0b9ca98e7c70e567da3cd1baad9a66fdae38": {
+      "normalizationVersion": 1,
+      "sourceHash": "a6b89bc18909acf741c92408b825925be406e4659f5789e0befd43b8345d1592",
+      "contextFingerprint": "0f652c8344aea233465d4b5b5e7d4c2fef0822046a7998f50f43a58a06ab50c2",
+      "sourceText": "我分别配置了左右臂的运动学模型和关节控制器。MoveIt 2 根据目标位姿和场景中的障碍物规划运动轨迹，ros2_control 管理两臂的控制器，执行并跟踪各关节的目标轨迹。",
+      "translatedText": "I configured the kinematic models and joint controllers for the left and right arms separately. MoveIt 2 plans trajectories based on the target pose and surrounding obstacles. The ros2_control framework manages the controllers for both arms and tracks the commanded joint trajectories.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "6fc08b5108ace91cd3cc0be9f65d670ec49c3d9b690467bdf1d32c6061738695": {
       "normalizationVersion": 1,
       "sourceHash": "5cb226fd63c1b66b7f2d4ee6bdc1dd97a4d54c99000b6bc81ba93be5726438f4",

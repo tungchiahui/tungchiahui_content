@@ -911,6 +911,20 @@
         "costUsd": 0.000088
       }
     },
+    "40da1703c6ea6ee2a3e5c82d74f8f1627a372d1c121502205d5370e04009c67c": {
+      "normalizationVersion": 1,
+      "sourceHash": "8f949163f025dd1f50f23f8d74ad24daf0ce16f58c30732a96034a0e0f5de321",
+      "contextFingerprint": "2526cbfbf3795ce370d46ab31c45d3405dfa62f822b8fd8ffdf2333946f1ee24",
+      "sourceText": "作为燕山大学燕鹰战队的哨兵机器人负责人，我用 C++ 和 ROS 2 Humble 开发上位机软件，负责传感器接入、运动控制与实车联调。我融合两路激光雷达点云，集成 Point-LIO、small_gicp 和 Nav2 实现定位建图与自主避障，并用行为树协调巡逻、目标点导航和云台扫描。",
+      "translatedText": "I lead the sentry robot project for the Yanying Robotics Team at Yanshan University. I develop onboard software in C++ and ROS 2 Humble, integrating sensors, implementing motion control and testing on the robot. I fused point clouds from two lidar units and integrated Point-LIO, small_gicp and Nav2 for localization, mapping and obstacle avoidance. A behavior tree coordinates patrols, waypoint navigation and gimbal scans.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "40db2bca4ab7769ae88d14fd2090226ea11e309e6baec5d44c06329ffb9169db": {
       "normalizationVersion": 1,
       "sourceHash": "92dd37ca6669734823646647b6fecc58efdb4634733d085c8079e2e11ca8b612",

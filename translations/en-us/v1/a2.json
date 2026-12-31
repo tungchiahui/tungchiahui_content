@@ -687,6 +687,20 @@
         "costUsd": 0
       }
     },
+    "a2772297922cb69364b4c6e614094106b035791b455866f5f6878c0f755041c6": {
+      "normalizationVersion": 1,
+      "sourceHash": "1311aecd37d5e1f1e09dd5c05eefe9c6eb7676fa4486d4fdf5bf119dcda48d37",
+      "contextFingerprint": "334381918947006220c8b5c8283d156f6a6b45bd733498b9b44cda81462f819d",
+      "sourceText": "两条机械臂各自能到达目标，并不意味着它们能同时沿各自的路径运动。例如，一条机械臂伸向物体时，另一条机械臂可能正经过同一区域。独立规划时，我将另一条机械臂当前的姿态纳入碰撞检测。两臂需要同时运动时，我用 OMPL 对两臂的关节联合规划，检查运动过程中两臂之间以及机械臂与环境之间的碰撞。",
+      "translatedText": "Even if each arm can reach its target, their paths may conflict when they move together. One arm might pass through the area where the other is reaching for an object. When planning for either arm independently, I included the other arm’s current pose in collision checks. For simultaneous motion, I used OMPL to plan for all joints of both arms together, checking for collisions between the arms and with the environment throughout the motion.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "a27d504d77877349ad1213cb4e819b3b21a1d8d4e1759dc2677de82427beeb79": {
       "normalizationVersion": 1,
       "sourceHash": "4cbb887aa7d2a80c2b1ae8b561478b8bb8e8086bbc3af6d42a8403bffd9b7d66",

@@ -813,6 +813,20 @@
         "costUsd": 0.000069
       }
     },
+    "aed10ddba6c9d85a2aee22aa3d4664eca851e651ad46a1f064f8dddb4ec274b5": {
+      "normalizationVersion": 1,
+      "sourceHash": "9a81df198889cb9bbdc2e803cc69b81af4f583879c569603759895f48a91d29c",
+      "contextFingerprint": "9d0d9d6fe242e9c5a84753672a272e10812589c411d5f22f6eb08f7b989e95eb",
+      "sourceText": "我用 ROS 2 和 ros2_control 搭建了双臂仿真系统，每条机械臂有七个自由度。针对两臂在共享工作空间内可能发生的碰撞，我用 MoveIt 2 和 OMPL 实现独立规划、联合规划与碰撞检测，并用 C++ 和 MoveIt Task Constructor 开发自动分拣程序，协调双臂与夹爪的动作。",
+      "translatedText": "I built a dual-arm simulation in ROS 2 and ros2_control with seven degrees of freedom per arm. To avoid collisions in the shared workspace, I used MoveIt 2 and OMPL for independent and joint motion planning and collision detection. I wrote an automated sorting program in C++ with MoveIt Task Constructor to coordinate both arms and their grippers.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "aed18704cbbecb333290604b309a0fe5b9d246caeae0ddb33290fed557f5e281": {
       "normalizationVersion": 1,
       "sourceHash": "da207a9960a0d74a7ac04b79b95a39a1daac3e3d859b0d9016b531e5509f73df",

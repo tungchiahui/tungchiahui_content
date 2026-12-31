@@ -925,6 +925,20 @@
         "costUsd": 0.000063
       }
     },
+    "3fdad27dd9e020ef8ed43de61fd07730227cfb32c885265bd0be6c1680d07c90": {
+      "normalizationVersion": 1,
+      "sourceHash": "e75d4266e3e750c94182762efbcd3d8e8b6e8ecd513b437ea2957b083cad40ff",
+      "contextFingerprint": "ae4c89d3421530fed41a2914e36465535e974105e0898e2ec326bdb155eb904e",
+      "sourceText": "为满足底盘和云台的高频控制需求，我用 Boost.Asio 实现了 Linux 上位机与 STM32 之间的 USB CDC 虚拟串口异步通信。程序通过多线程处理收发事件，对数据帧进行 CRC16 校验，下发运动指令并接收状态反馈。",
+      "translatedText": "To support high-frequency chassis and gimbal control, I used Boost.Asio for asynchronous communication between the Linux onboard computer and the STM32 over a USB CDC virtual serial port. The software handles reads and writes on multiple threads, checks frames with CRC16, sends motion commands and receives status updates.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "3fddf13dcd6e6dd8f955bfd44b5733bc8c7c7f1d8041180929241854ae7c46a7": {
       "normalizationVersion": 1,
       "sourceHash": "dc65d38aaa3c30ebd1268861c85d3c286736d14b8776d025e7a4ece695b12cb3",

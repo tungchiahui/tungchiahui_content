@@ -197,6 +197,20 @@
         "costUsd": 0.000084
       }
     },
+    "da30fead6083b98c10512f5e76d5b465182f665527c19299d0bc7ece199a409f": {
+      "normalizationVersion": 1,
+      "sourceHash": "48b15488e9ffc9ef7894bd0ef09e855808156b31c80cc855037bc0ccd45656d7",
+      "contextFingerprint": "f54af7c2cd5f5250ba14332da011a06d08e4fafd455ebcd239fe5a7ebb2d5c1b",
+      "sourceText": "针对单雷达的感知盲区，我按时间窗口匹配两路扫描，用外参将点云变换到同一坐标系，再对齐每个点的时间戳，向 Point-LIO 提供融合后的点云。",
+      "translatedText": "To cover the blind spots of a single lidar, I matched scans from two units within a time window, transformed their point clouds into a common frame using the sensor extrinsics, and aligned the timestamps of individual points before passing the fused cloud to Point-LIO.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "da372b8cd41ba4d6bcbc2f08008fa753c750f140d972547a02093dbc38056258": {
       "normalizationVersion": 1,
       "sourceHash": "8f89a5fd789eca836ed80c1de55ac442ca8ab430d97618d42e3733f4ae58120d",

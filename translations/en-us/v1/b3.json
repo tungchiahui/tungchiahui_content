@@ -379,6 +379,20 @@
         "costUsd": 0.000068
       }
     },
+    "b35b113d4607fb86f99b9b29215e78d3cd900d740d12171d8caacba55d46f22b": {
+      "normalizationVersion": 1,
+      "sourceHash": "49b9ff0d459512f7fa9681cd39f5895ea536af024f26e3308323eea209f2a0a5",
+      "contextFingerprint": "cc9db3d0d54d89f9f0620dfd8eb2c5b613d8a58bc786791f2a97a2d54f34e03f",
+      "sourceText": "我协调机械与电控组的研发工作，负责两种全向底盘的运动学建模与解算、电机驱动和传感器接入。我用 UART 和 DMA 异步接收遥控器数据，减少控制任务等待数据的时间，通过 CAN 总线控制多台电机，并用 C++ 重构了舵轮底盘控制程序。",
+      "translatedText": "I coordinated the mechanical and electrical teams, modeled and solved the kinematics of both omnidirectional drivetrains, and integrated motor drives and sensors. I used UART and DMA to receive remote control input asynchronously so control tasks spent less time waiting for data. I controlled multiple motors over CAN and refactored the swerve drive controller in C++.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "b35c70d46cb5ca49525f6addd23fd967570b2fcd3ed08419b2fb350113ca1d54": {
       "normalizationVersion": 1,
       "sourceHash": "4db7d5695d8c7b924ffbfae06bdf73c4b028d2f6aff6a108a188184dc43c4812",
