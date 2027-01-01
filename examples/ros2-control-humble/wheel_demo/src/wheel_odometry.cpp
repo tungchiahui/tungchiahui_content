@@ -18,7 +18,10 @@ class WheelOdometry final : public controller_interface::ControllerInterface {
   template<class T> using Pub = realtime_tools::RealtimePublisher<T>;
 
 public:
-  Callback on_init() override { return Callback::SUCCESS; }
+  Callback on_init() override {
+    auto_declare<bool>("publish_tf", true);
+    return Callback::SUCCESS;
+  }
   Config command_interface_configuration() const override {
     return {Mode::NONE, {}};
   }
@@ -27,12 +30,20 @@ public:
   }
   Callback on_configure(const rclcpp_lifecycle::State &) override {
     odom_ = std::make_unique<Pub<Odom>>(get_node()->create_publisher<Odom>("/odom", 10));
-    tf_ = std::make_unique<Pub<TF>>(get_node()->create_publisher<TF>("/tf", 100));
+
     odom_->msg_.header.frame_id = "odom";
     odom_->msg_.child_frame_id = "base_link";
-    tf_->msg_.transforms.resize(1);
-    tf_->msg_.transforms[0].header.frame_id = "odom";
-    tf_->msg_.transforms[0].child_frame_id = "base_link";
+    // Illustrative twist variances for the simulation, not sensor calibration.
+    auto & covariance = odom_->msg_.twist.covariance;
+    covariance[0] = 0.03 * 0.03;
+    covariance[7] = 0.06 * 0.06;
+    covariance[35] = 0.10 * 0.10;
+    if (get_node()->get_parameter("publish_tf").as_bool()) {
+      tf_ = std::make_unique<Pub<TF>>(get_node()->create_publisher<TF>("/tf", 100));
+      tf_->msg_.transforms.resize(1);
+      tf_->msg_.transforms[0].header.frame_id = "odom";
+      tf_->msg_.transforms[0].child_frame_id = "base_link";
+    }
     return Callback::SUCCESS;
   }
   Callback on_activate(const rclcpp_lifecycle::State &) override {
@@ -75,7 +86,7 @@ public:
       m.twist.twist.angular.z = v.wz;
       odom_->unlockAndPublish();
     }
-    if (tf_->trylock()) {
+    if (tf_ && tf_->trylock()) {
       auto & t = tf_->msg_.transforms[0];
       t.header.stamp = time;
       t.transform.translation.x = pose_.x;
