@@ -15,12 +15,13 @@ visibility: public
 | [第四章　关节目标、位姿目标与笛卡尔直线运动](/wiki/2023-12-30-ros2-tutorial/1600-0200-0400-cartesian) | 末端向前移动 10 cm，怎样验证中途走的是直线？ |
 | [第五章　URDF、SRDF 与 MoveIt 2 配置文件](/wiki/2023-12-30-ros2-tutorial/1600-0200-0500-urdf-srdf) | 明明有 panda_joint8，为什么只需要七个关节角？ |
 | [第六章　正逆运动学与运动学插件](/wiki/2023-12-30-ros2-tutorial/1600-0200-0600-kinematics) | 夹爪不动，肘部为什么能换个位置？ |
+| [第七章　Planning Scene 与碰撞检测](/wiki/2023-12-30-ros2-tutorial/1600-0200-0700-planningscene) | 轨迹原本能走，加一个盒子后，哪两个物体会碰撞？ |
 
 ## 后续学习路线（计划）
 
 | 阶段 | 章节与内容 |
 | --- | --- |
-| 单臂规划与执行 | 7. Planning Scene 与碰撞检测 → 8. OMPL、RRT 与 RRTConnect → 9. 时间参数化与轨迹执行 → 10. ros2_control 接入 |
+| 单臂规划与执行 | 8. OMPL、RRT 与 RRTConnect → 9. 时间参数化与轨迹执行 → 10. ros2_control 接入 |
 | 单臂工程 | 11. Setup Assistant 与自定义机械臂 → 12. Gazebo 仿真 → 13. MoveIt Servo → 14. MoveIt Task Constructor 抓取 |
 | 双臂建模与控制 | 15. 双臂 Xacro 与 TF 树 → 16. SRDF 与左右臂、双臂规划组 → 17. 双臂控制器配置 → 18. 独立规划与执行 |
 | 双臂协作 | 19. 联合规划与碰撞检测 → 20. 轨迹同步 → 21. 相对位姿约束与协同搬运 → 22. 物体交接 |
