@@ -1,5 +1,7 @@
 #include <geometry_msgs/msg/pose.hpp>
 #include <iostream>
+#include <chrono>
+#include <cmath>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -43,6 +45,60 @@ State sample(const State& start, const Arm::Plan& plan, std::size_t index)
     return state;
 }
 
+template<class Points>
+double path_length(const Points& points)
+{
+    double sum = 0.0;
+    for (std::size_t k = 1; k < points.size(); ++k) {
+        double squared = 0.0;
+        for (std::size_t j = 0; j < points[k].positions.size(); ++j) {
+            const double dq = points[k].positions[j] - points[k-1].positions.at(j);
+            squared += dq * dq;
+        }
+        sum += std::sqrt(squared);
+    }
+    return sum;
+}
+
+int compare_planners(Arm& arm, Scene& local, const State& start)
+{
+    using Clock = std::chrono::steady_clock;
+    const std::vector<std::string> ids{
+        "RRTkConfigDefault", "RRTConnectkConfigDefault", "RRTstarkConfigDefault"};
+    arm.setPlanningPipelineId("ompl");
+    arm.setNumPlanningAttempts(1);
+    arm.setPlanningTime(2.0);
+    std::cout << "CSV,trial,planner,code,wall_ms,points,colliding_samples,length_rad\n";
+    int passed = 0;
+    for (int trial = 0; trial < 10; ++trial) {
+        for (std::size_t j = 0; j < ids.size(); ++j) {
+            const auto& id = ids[(trial + j) % ids.size()];
+            arm.setPlannerId(id);
+            arm.setStartState(start);
+            Arm::Plan plan;
+            const auto t0 = Clock::now();
+            const auto status = arm.plan(plan);
+            const double ms = std::chrono::duration<double, std::milli>(Clock::now()-t0).count();
+            const auto& pts = plan.trajectory_.joint_trajectory.points;
+            int collisions = -1;
+            double length = -1.0;
+            if (status && !pts.empty()) {
+                collisions = 0;
+                for (std::size_t k = 0; k < pts.size(); ++k) {
+                    auto state = sample(start, plan, k);
+                    if (hit(local, state)) ++collisions;
+                }
+                length = path_length(pts);
+                if (collisions == 0) ++passed;
+            }
+            std::cout << "CSV," << trial + 1 << ',' << id << ',' << status.val << ','
+                      << ms << ',' << pts.size() << ',' << collisions << ',' << length << std::endl;
+        }
+    }
+    std::cout << "Passed " << passed << "/30\n";
+    return passed == 30 ? 0 : 4;
+}
+
 void pause_demo()
 {
     std::cout << "Press Enter to continue... " << std::flush;
@@ -72,14 +128,22 @@ int run(const rclcpp::Node::SharedPtr& node)
     arm.setStartState(start);
     arm.setPlanningTime(8.0);
     if (!arm.setJointValueTarget(target)) throw std::runtime_error("Invalid target");
-    Arm::Plan before;
-    if (!arm.plan(before)) throw std::runtime_error("Baseline planning failed");
-    const auto count = before.trajectory_.joint_trajectory.points.size();
-    if (count < 3) throw std::runtime_error("Too few samples");
-    auto mid = sample(start, before, count / 2);
-    if (hit(local, mid)) throw std::runtime_error("Baseline midpoint already collides");
-    std::cout << "Baseline points=" << count << ", sample=" << count / 2 << '\n';
-    pause_demo();
+    const bool compare = node->declare_parameter<bool>("compare_planners", false);
+    State mid(start);
+    if (compare) {
+        mid.setVariablePosition("panda_joint1", 0.0);
+        mid.update();
+        if (hit(local, mid)) throw std::runtime_error("Midpoint already collides");
+    } else {
+        Arm::Plan before;
+        if (!arm.plan(before)) throw std::runtime_error("Baseline planning failed");
+        const auto count = before.trajectory_.joint_trajectory.points.size();
+        if (count < 3) throw std::runtime_error("Too few samples");
+        mid = sample(start, before, count / 2);
+        if (hit(local, mid)) throw std::runtime_error("Baseline midpoint already collides");
+        std::cout << "Baseline points=" << count << ", sample=" << count / 2 << '\n';
+        pause_demo();
+    }
 
     Object box;
     box.id = "panda_lesson7_block";
@@ -118,21 +182,25 @@ int run(const rclcpp::Node::SharedPtr& node)
     remove.operation = Object::REMOVE;
     int rc = 0;
     try {
-        Arm::Plan after;
-        if (!arm.plan(after) || after.trajectory_.joint_trajectory.points.empty()) {
-            std::cerr << "Replanning failed\n";
-            rc = 2;
+        if (compare) {
+            rc = compare_planners(arm, local, start);
         } else {
-            const auto n = after.trajectory_.joint_trajectory.points.size();
-            std::size_t collisions = 0;
-            for (std::size_t i = 0; i < n; ++i) {
-                auto state = sample(start, after, i);
-                if (hit(local, state)) ++collisions;
+            Arm::Plan after;
+            if (!arm.plan(after) || after.trajectory_.joint_trajectory.points.empty()) {
+                std::cerr << "Replanning failed\n";
+                rc = 2;
+            } else {
+                const auto n = after.trajectory_.joint_trajectory.points.size();
+                std::size_t collisions = 0;
+                for (std::size_t i = 0; i < n; ++i) {
+                    auto state = sample(start, after, i);
+                    if (hit(local, state)) ++collisions;
+                }
+                std::cout << "Replanned points=" << n << ", colliding samples=" << collisions << '\n';
+                if (collisions) rc = 3;
             }
-            std::cout << "Replanned points=" << n << ", colliding samples=" << collisions << '\n';
-            if (collisions) rc = 3;
+            pause_demo();
         }
-        pause_demo();
     } catch (...) {
         world.applyCollisionObject(remove);
         throw;

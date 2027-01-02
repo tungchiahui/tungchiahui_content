@@ -189,6 +189,6 @@ panda_hand 是附着参考连杆，fingers 列出允许接触杯子的手指。�
 
 双臂交接时，右手接触杯子和右手碰到左手是两件事。需要为杯子设置合适的接触例外，同时保留两只手之间的碰撞检查。
 
-下一章我们会追到 OMPL 的 RRTConnect，看看它怎样尝试新的关节配置，并用这些碰撞检查淘汰走不通的连接。
+接着看[第八章　OMPL、RRT、RRTConnect 与 RRT*](/wiki/2023-12-30-ros2-tutorial/1600-0200-0800-ompl)，看看它怎样尝试新的关节配置，并用这些碰撞检查淘汰走不通的连接。
 
 参考 [Humble Planning Scene 教程](https://moveit.picknik.ai/humble/doc/examples/planning_scene/planning_scene_tutorial.html)和 [MoveGroupInterface 教程](https://moveit.picknik.ai/humble/doc/examples/move_group_interface/move_group_interface_tutorial.html)。
