@@ -230,6 +230,6 @@ double seconds = t.sec + t.nanosec * 1e-9;
 
 如果程序在创建 arm 时就报模型错误，先检查第二章的 demo 是否启动、两个终端的 ROS_DOMAIN_ID 是否一致，以及 `ros2 topic list` 里有没有 /robot_description 和 /robot_description_semantic。若规划成功却执行失败，回到第二章检查控制器和起点反馈。
 
-最后想一想，第一关节从 +0.30 rad 转到 −0.30 rad，其余关节假设完全保持不动，离旋转轴有一定距离的夹爪会走直线吗？它会沿圆弧运动。第四章我们就来试试，怎样让夹爪沿直线移动 10 cm。
+最后想一想，第一关节从 +0.30 rad 转到 −0.30 rad，其余关节假设完全保持不动，离旋转轴有一定距离的夹爪会走直线吗？它会沿圆弧运动。接着看[第四章　关节目标、位姿目标与笛卡尔直线运动](/wiki/2023-12-30-ros2-tutorial/1600-0200-0400-cartesian)，用正运动学量一下末端偏离直线多少毫米。
 
 参考 [MoveIt 2 Humble 第一个 C++ 项目](https://moveit.picknik.ai/humble/doc/tutorials/your_first_project/your_first_project.html)和 [MoveGroupInterface 示例](https://moveit.picknik.ai/humble/doc/examples/move_group_interface/move_group_interface_tutorial.html)。

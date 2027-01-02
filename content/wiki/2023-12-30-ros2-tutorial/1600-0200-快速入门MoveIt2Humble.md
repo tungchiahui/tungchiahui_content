@@ -12,12 +12,13 @@ visibility: public
 | [第一章　规划与执行](/wiki/2023-12-30-ros2-tutorial/1600-0200-0100-gui-hua-yu-zhi-xing) | 点了 Plan，RViz 里的机械臂已经动了，为什么还要点 Execute？ |
 | [第二章　环境搭建与 Panda 实例](/wiki/2023-12-30-ros2-tutorial/1600-0200-0200-panda) | 拖动末端时七个关节都变了，控制器收到任务了吗？ |
 | [第三章　MoveGroupInterface 与第一个 C++ 程序](/wiki/2023-12-30-ros2-tutorial/1600-0200-0300-movegroupinterface) | plan() 返回的是错误码，轨迹存在哪里？ |
+| [第四章　关节目标、位姿目标与笛卡尔直线运动](/wiki/2023-12-30-ros2-tutorial/1600-0200-0400-cartesian) | 末端向前移动 10 cm，怎样验证中途走的是直线？ |
 
 ## 后续学习路线（计划）
 
 | 阶段 | 章节与内容 |
 | --- | --- |
-| 单臂编程 | 4. 关节空间与笛卡尔空间规划 → 5. URDF、SRDF 与配置文件 → 6. 正逆运动学与插件 |
+| 单臂编程 | 5. URDF、SRDF 与配置文件 → 6. 正逆运动学与插件 |
 | 单臂规划与执行 | 7. Planning Scene 与碰撞检测 → 8. OMPL、RRT 与 RRTConnect → 9. 时间参数化与轨迹执行 → 10. ros2_control 接入 |
 | 单臂工程 | 11. Setup Assistant 与自定义机械臂 → 12. Gazebo 仿真 → 13. MoveIt Servo → 14. MoveIt Task Constructor 抓取 |
 | 双臂建模与控制 | 15. 双臂 Xacro 与 TF 树 → 16. SRDF 与左右臂、双臂规划组 → 17. 双臂控制器配置 → 18. 独立规划与执行 |
