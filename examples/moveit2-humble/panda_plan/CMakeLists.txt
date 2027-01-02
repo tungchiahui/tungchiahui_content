@@ -26,4 +26,8 @@ ament_target_dependencies(scene_demo rclcpp moveit_core moveit_ros_planning_inte
   geometry_msgs moveit_msgs shape_msgs tf2)
 target_link_libraries(scene_demo Eigen3::Eigen)
 install(TARGETS scene_demo DESTINATION lib/${PROJECT_NAME})
+add_executable(retime_demo src/retime_demo.cpp)
+target_compile_features(retime_demo PRIVATE cxx_std_17)
+ament_target_dependencies(retime_demo rclcpp moveit_core moveit_ros_planning_interface)
+install(TARGETS retime_demo DESTINATION lib/${PROJECT_NAME})
 ament_package()
