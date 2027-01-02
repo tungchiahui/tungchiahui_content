@@ -18,12 +18,12 @@ visibility: public
 | [第七章　Planning Scene 与碰撞检测](/wiki/2023-12-30-ros2-tutorial/1600-0200-0700-planningscene) | 轨迹原本能走，加一个盒子后，哪两个物体会碰撞？ |
 | [第八章　OMPL、RRT、RRTConnect 与 RRT*](/wiki/2023-12-30-ros2-tutorial/1600-0200-0800-ompl) | 两个姿态都没撞，为什么不能直接连起来？ |
 | [第九章　时间参数化与轨迹执行](/wiki/2023-12-30-ros2-tutorial/1600-0200-0900-totg) | 速度和加速度上限一起减半，运动时间会翻倍吗？ |
+| [第十章　MoveIt 2 与 ros2_control 的轨迹执行](/wiki/2023-12-30-ros2-tutorial/1600-0200-1000-execution) | 点下 Execute，哪个节点把第一个关节的命令交给硬件？ |
 
 ## 后续学习路线（计划）
 
 | 阶段 | 章节与内容 |
 | --- | --- |
-| 单臂规划与执行 | 10. ros2_control 接入 |
 | 单臂工程 | 11. Setup Assistant 与自定义机械臂 → 12. Gazebo 仿真 → 13. MoveIt Servo → 14. MoveIt Task Constructor 抓取 |
 | 双臂建模与控制 | 15. 双臂 Xacro 与 TF 树 → 16. SRDF 与左右臂、双臂规划组 → 17. 双臂控制器配置 → 18. 独立规划与执行 |
 | 双臂协作 | 19. 联合规划与碰撞检测 → 20. 轨迹同步 → 21. 相对位姿约束与协同搬运 → 22. 物体交接 |
