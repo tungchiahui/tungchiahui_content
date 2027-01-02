@@ -62,7 +62,7 @@ inline int add(int a, int b) {
 - C. `int* p = x;`
 - D. `int p = *x;`
 
-**6.** 已知 `struct Motor { int rpm; }; Motor *m;`，怎样将 m 的转速设为 100？
+**6.** 已知 `struct Motor { int rpm; }; Motor motor{}; Motor* m = &motor;`，怎样将 `motor` 的转速设为 100？
 
 - A. `m.rpm = 100;`
 - B. `m->rpm = 100;`
@@ -161,8 +161,6 @@ int main() {
 ![通过函数重载分别打印整数、双精度浮点数和字符串的题目示意图](https://cdn.sdutvinci.cn/site-assets/images/wiki/2025/02/07/f0d7291cd04cb954.webp)
 
 ### 数据拆分与发送｜10 分｜`three/`
-
-电机转速数据拆分与发送。
 
 在机器人控制系统中，上位机通常需要通过串口向下位机发送电机的目标转速。由于串口通信协议规定每次只能发送一个字节（`uint8_t`），而目标转速使用有符号 16 位整数（`int16_t`）存储，因此需要将目标转速拆分成两个字节发送。
 
