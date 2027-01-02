@@ -5,7 +5,7 @@ visibility: public
 
 > 本节回答：是谁在调 read？订阅回调和 update 是否处在同一个循环？period 为什么不能直接写成 0.01？
 
-## 示例 1：从 main() 找到两个执行路径
+## 从 main() 找到两个执行路径
 
 打开源码阅读目录中的 `ros2_control/controller_manager/src/ros2_control_node.cpp`，按下面顺序阅读：
 
@@ -24,7 +24,7 @@ rclcpp::init
 
 这里是该版本独立 ros2_control_node 的结构。Gazebo 后端的调用入口在仿真插件里，不能假设它也运行同一个独立主函数。
 
-## 示例 2：逐轮推演命令生效
+## 逐轮推演命令生效
 
 假设本轮 read 完成之后，ROS 回调才收到新目标：
 
@@ -38,7 +38,7 @@ ROS 回调：保存新目标
 
 如果回调发生在本轮 update 之后，新目标就可能到下一轮 update 才被使用。多线程调度下，不应承诺每次消息都在固定的某一轮生效。
 
-## 示例 3：比较频率
+## 比较频率
 
 启动 mini 后，在另外两个终端分别执行：
 

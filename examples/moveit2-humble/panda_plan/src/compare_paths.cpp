@@ -6,6 +6,8 @@
 #include <thread>
 #include <vector>
 #include <Eigen/Geometry>
+#include <tf2/LinearMath/Matrix3x3.hpp>
+#include <tf2/LinearMath/Quaternion.hpp>
 #include <geometry_msgs/msg/pose.hpp>
 #include <moveit/move_group_interface/move_group_interface.h>
 #include <moveit_msgs/msg/robot_trajectory.hpp>
@@ -53,7 +55,14 @@ int run(const rclcpp::Node::SharedPtr& node)
     arm.setPoseReferenceFrame(frame);
     arm.setStartState(*start);
     const auto& tf = start->getGlobalLinkTransform(tip);
-    const Eigen::Quaterniond q(tf.rotation());
+    // 正运动学已经给出了旋转矩阵，直接取出四元数以保持当前姿态
+    const Eigen::Matrix3d r = tf.rotation();
+    tf2::Matrix3x3 rotation(
+        r(0, 0), r(0, 1), r(0, 2),
+        r(1, 0), r(1, 1), r(1, 2),
+        r(2, 0), r(2, 1), r(2, 2));
+    tf2::Quaternion q;
+    rotation.getRotation(q);
     geometry_msgs::msg::Pose goal;
     goal.position.x = tf.translation().x() + 0.10;
     goal.position.y = tf.translation().y();

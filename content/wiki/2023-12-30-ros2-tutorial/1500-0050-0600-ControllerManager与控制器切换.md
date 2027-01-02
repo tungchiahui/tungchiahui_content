@@ -7,7 +7,7 @@ visibility: public
 
 先给结论。在第四章的 `ForwardCommandController` 里，数组下标由控制器的 `joints` 列表决定。控制器按名字申请接口，硬件插件再把这个名字绑定到自己的变量。两边下标恰好相同，容易让人误以为它们必须相同。
 
-## 6.1 为什么 YAML 里写了两遍 wheels？
+## 为什么 YAML 里写了两遍 wheels？
 
 这是第四章 [controllers.yaml](https://github.com/tungchiahui/tungchiahui_content/blob/main/examples/ros2-control-humble/wheel_demo/config/controllers.yaml) 的完整内容。
 
@@ -41,7 +41,7 @@ wheels:
 
 **只在 YAML 里写好 `wheels.type`，控制器就会自己跑起来吗？** 不会。你只是告诉管理器去哪里找这个类，还需要有人发起加载、配置和激活请求。
 
-## 6.2 谁在运行？谁只是来发请求？
+## 谁在运行？谁只是来发请求？
 
 第四章的 Launch 文件里有三行值得放在一起看。这里省略了日志和重映射参数。
 
@@ -70,7 +70,7 @@ flowchart TD
 
 所以看到 `spawner` 正常退出时，先别急着排查崩溃。执行 `ros2 control list_controllers`，如果 `wheels` 还是 `active`，就说明控制器仍由管理器托管。**ROS 2 节点和 Linux 进程不必一一对应。** 在这个示例中，管理器和两个控制器节点都运行在同一个进程内。
 
-## 6.3 加载、配置、激活到底差在哪儿？
+## 加载、配置、激活到底差在哪儿？
 
 假设现在要创建 `wheels`，我们跟着 [Humble 的 spawner](https://github.com/ros-controls/ros2_control/blob/humble/controller_manager/controller_manager/spawner.py) 走一遍。
 
@@ -105,7 +105,7 @@ sequenceDiagram
 
 在一个尚未加载该控制器的环境中，`spawner --load-only` 停在第一步，`spawner --inactive` 停在第二步，默认走完第三步。别对已经由第四章 Launch 启动的 `wheels` 重复执行这三种命令。
 
-## 6.4 第一个 10 是怎样写进硬件的？
+## 第一个 10 是怎样写进硬件的？
 
 [ForwardCommandController](https://github.com/ros-controls/ros2_controllers/blob/humble/forward_command_controller/src/forward_command_controller.cpp) 根据 YAML 做的关键操作可以简化为下面几行。
 
@@ -143,7 +143,7 @@ flowchart TD
 
 看右边这条路径。**消息的第 0 项写进了硬件数组的第 1 项。** 控制器通过名称找到右前轮，右前轮在硬件插件中仍绑定到 `&model_.command[1]`。这就是上一章留下的答案。下面的实验继续使用原配置，无需真的改文件。
 
-## 6.5 实验：从四轮控制切换到单轮调试
+## 实验：从四轮控制切换到单轮调试
 
 假设左前轮编码器方向可疑，你想只给它发一个速度，其他三个轮子保持静止，同时继续看四轮反馈。我们复用同一个插件类，创建第二个控制器 `left_test`。
 
@@ -241,7 +241,7 @@ ros2 control list_controllers
 ros2 control unload_controller left_test
 ```
 
-## 6.6 以后遇到“话题有数据，轮子没动”，先查什么？
+## 以后遇到“话题有数据，轮子没动”，先查什么？
 
 按一条命令实际经过的顺序查，通常比直接翻串口代码快。
 

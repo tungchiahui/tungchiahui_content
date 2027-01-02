@@ -5,7 +5,7 @@ visibility: public
 
 上一章我们在 RViz 里点了 Plan，动画播完才点 Execute。今天把这两个按钮换成 C++，在中间停下来，看看七个关节到底准备怎么转。
 
-## 3.1 只看这段代码，轨迹存在哪里？
+## 只看这段代码，轨迹存在哪里？
 
 ```cpp
 using Arm = moveit::planning_interface::MoveGroupInterface;
@@ -41,13 +41,13 @@ sequenceDiagram
     end
 ```
 
-## 3.2 先定一个方便检查的目标
+## 先定一个方便检查的目标
 
 沿用第二章的 Panda 模拟示例。把第一关节的目标设为 0.30 rad，约 17.2°，其余六个关节给一组接近 ready 姿态的固定值。这里给的是绝对角度。假设起点是 0.10 rad，第一关节的净变化就约为 0.20 rad。起点不同，其他关节也可能动。
 
 目标用关节名和角度配对。读取结果时再按返回的 joint_names 顺序解释 positions，不能拿 map 的遍历顺序去猜轨迹数组下标。
 
-## 3.3 创建自己的功能包
+## 创建自己的功能包
 
 使用 Ubuntu 22.04、ROS 2 Humble 和第二章的工作区。只运行模拟示例，不接实机。可以直接取[配套源码](https://github.com/tungchiahui/tungchiahui_content/tree/main/examples/moveit2-humble/panda_plan)，也可以从空目录开始创建下面三个文件。
 
@@ -174,7 +174,7 @@ int main(int argc, char** argv)
 }
 ```
 
-## 3.4 编译和运行
+## 编译和运行
 
 终端 1 保持第二章的 demo 运行。已经启动过就别再开一套。
 
@@ -205,7 +205,7 @@ ros2 topic echo /panda_arm_controller/follow_joint_trajectory/_action/status act
 
 第一次直接回车，预期显示 Plan only，手臂控制器没有因为这次规划收到新任务。第二次重新运行 `ros2 run panda_plan plan_once`，输入 `go` 回车，观察新 goal ID。两次运行分别规划，第二次执行的是第二次打印的轨迹。等待输入时别用 RViz 移动机械臂，否则原计划的起点可能已经过期。
 
-## 3.5 为什么有两个时间？
+## 为什么有两个时间？
 
 假设规划耗时 0.02 s，最后一个点的 time_from_start 是 1 秒加 500000000 纳秒。机械臂预计运动多久？
 
@@ -224,7 +224,7 @@ double seconds = t.sec + t.nanosec * 1e-9;
 | `traj.points[k].positions[i]` | 第 k 个点上该转动关节的角度，单位 rad |
 | `traj.points[k].time_from_start` | 从运动开始到第 k 个点的累计时间 |
 
-## 3.6 留一个能自己验证的问题
+## 留一个能自己验证的问题
 
 执行成功以后，原样再跑一次。第一关节还会再转 0.30 rad 吗？看打印的首末角度。若已到达目标，通常只剩很小的差值，也可能没有有效运动。再把目标改成 −0.30 rad，重新编译运行，预期净变化约为 −0.60 rad。
 

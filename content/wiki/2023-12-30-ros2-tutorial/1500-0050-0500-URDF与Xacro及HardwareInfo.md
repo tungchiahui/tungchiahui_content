@@ -13,7 +13,7 @@ const auto & name = info_.joints[i].name;
 
 今天就沿着左前轮走一遍，最后用一个小程序把 Humble 解析出来的内容直接打印出来。
 
-## 5.1 为什么一个轮子要写两次 joint？
+## 为什么一个轮子要写两次 joint？
 
 先把第四章的 [base.urdf.xacro](https://github.com/tungchiahui/tungchiahui_content/blob/main/examples/ros2-control-humble/wheel_demo/urdf/base.urdf.xacro) 展开，只看左前轮。下面省略了另外三个轮子，单独拿这一段启动会被第四章的四轮数量检查拦住。
 
@@ -68,7 +68,7 @@ flowchart TD
 
 有个很实用的判断方法。假如电机没换，只把左前轮往前挪了 15 mm，应该改哪儿？改外面的 `origin`。如果机械结构没动，驱动器新增了力矩反馈，就要在控制描述里增加状态接口，并让硬件插件真正导出和更新它。只改 XML 不会凭空产生反馈。
 
-## 5.2 Xacro 到底帮你省了什么？
+## Xacro 到底帮你省了什么？
 
 如果四个轮子的结构都一样，手写四份 XML，每次修改都容易漏掉其中一个。Xacro 可以把重复部分写成宏。先看第四章的机械结构宏。
 
@@ -111,11 +111,11 @@ flowchart TD
 </xacro:macro>
 ```
 
-在 `<ros2_control>` 内调用 `<xacro:interfaces id="fl"/>`，就生成第一节里的第二个 `fl_joint`。
+在 `<ros2_control>` 内调用 `<xacro:interfaces id="fl"/>`，就生成「为什么一个轮子要写两次 joint？」里的第二个 `fl_joint`。
 
 为什么这个宏只传 `id`？因为它只需要知道给哪个关节声明接口。轮子安装在左边还是右边，对这三个接口的类型没有影响。
 
-## 5.3 谁把 Xacro 交给了 C++？
+## 谁把 Xacro 交给了 C++？
 
 打开第四章的 `launch/demo.launch.py`，找到这句。
 
@@ -156,7 +156,7 @@ flowchart TD
 
 这也解释了为什么你能看到车轮相对底盘旋转，却看不到底盘在地图上前进。`base_link → fl_link` 的关节变换和 `odom → base_link` 的底盘位姿是两件事。第四章还没有做底盘里程计。
 
-## 5.4 从 XML 到 HardwareInfo
+## 从 XML 到 HardwareInfo
 
 Humble 的 [component_parser.cpp](https://github.com/ros-controls/ros2_control/blob/humble/hardware_interface/src/component_parser.cpp) 里有这样一个函数。
 
@@ -183,7 +183,7 @@ std::vector<HardwareInfo> parse_control_resources_from_urdf(
 
 [Resource Manager](https://github.com/ros-controls/ros2_control/blob/humble/hardware_interface/src/resource_manager.cpp) 用 `hardware_class_type` 找到插件，创建对象，再把这份信息传给 `on_init(info)`。第四章调用了基类的 `SystemInterface::on_init(info)`，基类把它保存到 `info_`。现在回到开头那行代码，`info_.joints[0].name` 的来历就清楚了。
 
-## 5.5 亲手把解析结果打印出来
+## 亲手把解析结果打印出来
 
 在装好第四章依赖的 Humble 环境中，进入 [wheel_demo 包根目录](https://github.com/tungchiahui/tungchiahui_content/tree/main/examples/ros2-control-humble/wheel_demo)。下面不需要启动控制器，也不会向电机发送命令。
 
@@ -238,7 +238,7 @@ rr_joint cmd=velocity state=position state=velocity
 
 注意这里打印的是接口名称。`velocity` 这个字符串和 `10.0` 这个速度值处于不同阶段。直到插件导出接口，才会把名字和 `&model_.command[i]` 等地址绑定起来。
 
-## 5.6 改三处，看看哪里会变
+## 改三处，看看哪里会变
 
 我分别用第四章文件的副本做了三次实验，每次从原始版本开始。下面的解析结果来自实际运行，插件是否接受则依据第四章 `on_init()` 的检查逻辑判断。
 

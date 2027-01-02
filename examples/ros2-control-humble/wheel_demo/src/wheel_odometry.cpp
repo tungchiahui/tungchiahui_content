@@ -1,4 +1,5 @@
 #include <memory>
+#include <tf2/LinearMath/Quaternion.hpp>
 #include <string>
 #include "controller_interface/controller_interface.hpp"
 #include "nav_msgs/msg/odometry.hpp"
@@ -73,14 +74,18 @@ public:
     pose_.step(v, dt);
     if (++ticks_ < 5) return Result::OK;
     ticks_ = 0;
-    const double z = std::sin(pose_.yaw / 2), qw = std::cos(pose_.yaw / 2);
+    tf2::Quaternion q;
+    // 平面底盘只绕 Z 轴旋转，欧拉角单位为 rad
+    q.setRPY(0.0, 0.0, pose_.yaw);
     if (odom_->trylock()) {
       auto & m = odom_->msg_;
       m.header.stamp = time;
       m.pose.pose.position.x = pose_.x;
       m.pose.pose.position.y = pose_.y;
-      m.pose.pose.orientation.z = z;
-      m.pose.pose.orientation.w = qw;
+      m.pose.pose.orientation.x = q.x();
+      m.pose.pose.orientation.y = q.y();
+      m.pose.pose.orientation.z = q.z();
+      m.pose.pose.orientation.w = q.w();
       m.twist.twist.linear.x = v.vx;
       m.twist.twist.linear.y = v.vy;
       m.twist.twist.angular.z = v.wz;
@@ -91,8 +96,10 @@ public:
       t.header.stamp = time;
       t.transform.translation.x = pose_.x;
       t.transform.translation.y = pose_.y;
-      t.transform.rotation.z = z;
-      t.transform.rotation.w = qw;
+      t.transform.rotation.x = q.x();
+      t.transform.rotation.y = q.y();
+      t.transform.rotation.z = q.z();
+      t.transform.rotation.w = q.w();
       tf_->unlockAndPublish();
     }
     return Result::OK;

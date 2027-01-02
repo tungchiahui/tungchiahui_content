@@ -9,7 +9,7 @@ visibility: public
 
 想想 MiniSystem 的响应。第一条消息刚到，目标就跳到了 0.3 rad。等你睡醒，关节早就接近目标了。第二条消息发出去，关节又马上开始回零。你指定了两次**发消息的时刻**，却没指定关节沿途该走到哪儿。
 
-## 1. 控制器从哪儿拿到时间？
+## 控制器从哪儿拿到时间？
 
 ```bash
 ros2 interface show trajectory_msgs/msg/JointTrajectory
@@ -26,7 +26,7 @@ ros2 interface show control_msgs/action/FollowJointTrajectory
 
 第二段用时 5 − 2 = 3 s。假如把最后一个时间写成 3 s，希望它再走 3 秒，实际只留了 1 秒。各点的时间必须严格递增。这里 header.stamp 保持零值，请控制器尽快开始执行。
 
-## 2. 第 3 秒，谁来补这个点？
+## 第 3 秒，谁来补这个点？
 
 默认使用 splines 插值。在两个只给位置的点之间做线性插值。第 3 秒已经走完第二段的三分之一。
 
@@ -43,7 +43,7 @@ ros2 interface show control_msgs/action/FollowJointTrajectory
 
 第 2 秒处关节要掉头。只填位置，两边线段的斜率可以突变。若希望在那里平滑停下再返回，可以给各点补齐速度，并把掉头点速度设为零。此时再拿直线公式算第 3 秒，就不对了。省略 velocities 和显式写 `[0.0, 0.0]` 有不同含义。
 
-## 3. 和转发器共用一套硬件
+## 和转发器共用一套硬件
 
 在[本章的 mini 工程](/wiki/2023-12-30-ros2-tutorial/1500-0050-1100-controllers)中，每个关节导出一个 position 命令接口和 position、velocity 两个状态接口。下面摘自同一份 controllers.yaml。
 
@@ -81,7 +81,7 @@ ros2 action list -t
 
 预期 trajectory_controller 和 joint_state_broadcaster 为 active，forward_position_controller 为 inactive。已经加载的实例不用重复 load。
 
-## 4. 用 Action 发一次，看看它跟没跟上
+## 用 Action 发一次，看看它跟没跟上
 
 ```bash
 ros2 action send_goal /trajectory_controller/follow_joint_trajectory \
@@ -106,7 +106,7 @@ ros2 action send_goal /trajectory_controller/follow_joint_trajectory \
 - 到终点报 `GOAL_TOLERANCE_VIOLATED`，检查最终位置、停止速度和额外等待时间。
 - 请求就被拒绝，先核对两个关节名、每行数组长度和时间顺序。当前配置要求带齐两个关节。
 
-## 5. 换成 Topic，少了什么？
+## 换成 Topic，少了什么？
 
 等待前一个任务结束，再发同一张表。注意最外面少了一层 trajectory。
 
@@ -121,7 +121,7 @@ ros2 topic pub --once /trajectory_controller/joint_trajectory \
 
 Topic 能送进轨迹，但没有跟这次请求绑定的接受、取消和完成结果。做抓取时，如果夹爪必须等手臂到位才能闭合，应该检查 Action 的最终状态及结果。不要在 Action 执行中随手发 Topic，新的轨迹可能替换正在执行的轨迹。
 
-## 6. C++ 里那张表怎么填？
+## C++ 里那张表怎么填？
 
 下面是 rclcpp 节点里的轨迹构造与发送片段。假设节点已创建、执行器正在 spin，client 是已连接并持续存活的 Action 客户端。工程依赖 rclcpp_action、control_msgs 和 trajectory_msgs。
 
@@ -154,7 +154,7 @@ auto send_round_trip(const Client::SharedPtr & client)
 
 第一次 push_back 把点复制进容器，后面改 point 不会覆盖第一行。返回的 future 就绪后拿到的是目标句柄。空句柄表示被拒绝，有效句柄还要交给 `client->async_get_result(handle)` 等待最终结果。不要在同一个互斥回调组里阻塞等待自己的结果回调。
 
-## 7. MoveIt 2 接走了哪部分工作？
+## MoveIt 2 接走了哪部分工作？
 
 刚才你亲手填了两行。换成 Panda，七个关节要绕过桌上的障碍物，中间填多少行，每行角度是多少，什么时候经过？这些由 MoveIt 2 的规划和时间参数化过程处理。在后面的 Panda 示例中，执行时仍通过 FollowJointTrajectory 发送给轨迹控制器。
 

@@ -5,7 +5,7 @@ visibility: public
 
 > 轨迹控制器在时间轴上执行目标点。本节沿用自己的双关节工程，不再创建另一套模型。
 
-## 示例 1：切换到轨迹控制器
+## 切换到轨迹控制器
 
 保持 mini.launch.py 运行。YAML 中已经登记 trajectory_controller：
 
@@ -22,7 +22,7 @@ ros2 action list -t
 
 load 创建并配置实例，处于 inactive；switch 在一次切换请求中释放旧控制器接口，再让新控制器取得接口。不要让两个控制器同时争用 joint1/position。
 
-## 示例 2：通过 Action 发送完整目标
+## 通过 Action 发送完整目标
 
 ```bash
 ros2 action send_goal /trajectory_controller/follow_joint_trajectory \
@@ -42,7 +42,7 @@ Goal finished with status: SUCCEEDED
 
 MiniSystem 的一阶响应会滞后，配置中允许一定轨迹误差和额外到达时间。目标成功表示符合当前配置的成功条件，不表示真实设备没有误差。
 
-## 示例 3：通过 Topic 发送两段轨迹
+## 通过 Topic 发送两段轨迹
 
 ```bash
 ros2 topic pub --once /trajectory_controller/joint_trajectory \

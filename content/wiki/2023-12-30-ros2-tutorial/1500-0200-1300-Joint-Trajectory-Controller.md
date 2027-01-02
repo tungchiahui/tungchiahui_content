@@ -5,7 +5,7 @@ visibility: public
 
 > 轨迹是时间轴上的关节目标，不只是一次位置数组赋值。
 
-## 示例 1：加载并切换控制器
+## 加载并切换控制器
 
 保持自己的双关节实例运行，另一终端 source 学习工作区：
 
@@ -24,7 +24,7 @@ ros2 control list_controllers
 
 spawner 使用 --inactive 完成加载与配置；switch 在同一个请求里释放旧接口并激活新控制器。不要让两个普通控制器争用同一 position 命令接口。
 
-## 示例 2：Action 发送目标
+## Action 发送目标
 
 ```bash
 ros2 action send_goal /trajectory_controller/follow_joint_trajectory \
@@ -43,7 +43,7 @@ Goal finished with status: SUCCEEDED
 
 成功表示符合配置中的轨迹和目标容差，不表示设备没有误差。教学硬件有跟随延迟，因此配置了允许误差与额外到达时间。
 
-## 示例 3：Topic 发送两段轨迹
+## Topic 发送两段轨迹
 
 ```bash
 ros2 topic pub --once /trajectory_controller/joint_trajectory \

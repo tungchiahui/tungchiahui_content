@@ -5,7 +5,7 @@ visibility: public
 
 > read、update、write 的名字容易记，难点是调用线程、实际周期和时钟来源。
 
-## 示例 1：沿 main() 阅读两个执行路径
+## 沿 main() 阅读两个执行路径
 
 打开 ros2_control_node.cpp：
 
@@ -20,7 +20,7 @@ visibility: public
 
 订阅回调保存目标，update 在控制线程取快照。服务请求也不应直接把正在 update 的对象随意销毁。
 
-## 示例 2：逐轮推演
+## 逐轮推演
 
 ```text
 N 轮 read：读当前反馈
@@ -32,7 +32,7 @@ N+1 轮 read：取得新的设备反馈
 
 若消息在 update 之后到达，就可能下一轮才被使用。不要承诺所有消息都在一个固定周期内生效。
 
-## 示例 3：比较命令频率与反馈频率
+## 比较命令频率与反馈频率
 
 ```bash
 ros2 topic hz /joint_states
