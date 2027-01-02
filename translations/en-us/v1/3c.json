@@ -547,6 +547,20 @@
         "costUsd": 0.000072
       }
     },
+    "3c6bf0775641eb9f468ef7239c639562d78f4f76ab7423bda86e266a9c72625c": {
+      "normalizationVersion": 1,
+      "sourceHash": "3dcc6527edac6fef3256089c8c4da34e36292563fbc8cb8b3c48267d3ca4cda0",
+      "contextFingerprint": "1676960dcb6d85e1d75f0b8d72eb9d52c1990347cb79e9df2033b5b5766af147",
+      "sourceText": "我将双雷达融合后的点云接入 Point-LIO，用 small_gicp 完成重定位，并通过 Nav2 规划路径和避障。50 次实车导航测试中，机器人有 48 次成功到达目标点，到点成功率为 96%，平均到点误差小于 0.1 m。",
+      "translatedText": "I fed the fused point clouds from both lidar units into Point-LIO, used small_gicp for relocalization and used Nav2 for path planning and obstacle avoidance. The robot reached the goal in 48 of 50 navigation trials on hardware, a 96% success rate, with a mean position error below 0.1 m.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "3c71b2ef53356a4dfe5169d878449e967ecae7e7673772321c107eaf54690b57": {
       "normalizationVersion": 1,
       "sourceHash": "ca3b92a6809260e8c4ba9a5bfad9fc8dfb009356ac5df65e3137c093cc470097",

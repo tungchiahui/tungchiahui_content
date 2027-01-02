@@ -71,6 +71,20 @@
         "costUsd": 0.000053
       }
     },
+    "5008bb0e7206ad8aae400dd629cf7d8e3e24a8bb33ec593645a19d33e66ee555": {
+      "normalizationVersion": 1,
+      "sourceHash": "f4e9b3ed98bd5eda29889314a82aec9f803b825abfa97d2b3f07abb6b2225ba9",
+      "contextFingerprint": "ae4c89d3421530fed41a2914e36465535e974105e0898e2ec326bdb155eb904e",
+      "sourceText": "我用 Boost.Asio 开发了 Linux 上位机与 STM32 之间的 USB CDC 异步通信模块。程序通过多线程收发运动指令和状态反馈，对数据帧进行 CRC16 校验，断线后自动重连。在 1 kHz 双向通信测试中，系统连续稳定运行超过 2 小时。",
+      "translatedText": "I used Boost.Asio to build an asynchronous USB CDC link between the Linux onboard computer and the STM32. The software handles motion commands and status updates on multiple threads, checks frames with CRC16 and reconnects automatically after a disconnect. The link sustained bidirectional communication at 1 kHz for more than two hours.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "50102683206f0bb240e439157c3b413098ec8be48d015566ff621f9cd46e9afa": {
       "normalizationVersion": 1,
       "sourceHash": "a13c4bd8eca2c8cc9404d43e26a04b098162b0d393ecd76cab5aef5ed48bdfd1",

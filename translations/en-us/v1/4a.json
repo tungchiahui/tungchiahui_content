@@ -547,6 +547,20 @@
         "costUsd": 0.000049
       }
     },
+    "4a91851bc45f3656b1075459ffc3f9e819fe209a1a918f1f231eb0c59020bb79": {
+      "normalizationVersion": 1,
+      "sourceHash": "8222fc27ab80070ab2d58dfa6293b521a351685992d6652af496c963de322d86",
+      "contextFingerprint": "8e0ce67e8e3d888e785207c0ada56835935b4f3704c55338204024e05259671f",
+      "sourceText": "作为燕山大学燕鹰战队的哨兵机器人负责人，我用 C++ 和 ROS 2 设计并开发上位机软件，负责底层通信、双雷达定位建图、自主导航和任务决策。上下位机以 1 kHz 双向通信，时间同步误差在 1 ms 以内。50 次实车导航测试中，到点成功率为 96%，平均到点误差小于 0.1 m。",
+      "translatedText": "I lead the sentry robot project for the Yanying Robotics Team at Yanshan University. I design and develop onboard software in C++ and ROS 2 for low-level communication, dual-lidar localization and mapping, autonomous navigation and decision-making. The onboard computer and microcontroller communicate in both directions at 1 kHz, with clock synchronization error within 1 ms. The robot reached its goal in 96% of 50 navigation trials on hardware, with a mean position error below 0.1 m.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "4a9555e23b86c497cc7f1f49d949620d1a3069f403a54b0519db3bebf7ac8270": {
       "normalizationVersion": 1,
       "sourceHash": "a4252db370f07c11447865f191449476fc31c1d602b71a8e4ab86e7715a39cd3",

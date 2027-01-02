@@ -1079,6 +1079,20 @@
         "costUsd": 0.000057
       }
     },
+    "d8f68c10f096c17875bfd0b1003a146250fd5e2ea050368ce8867641709bab3d": {
+      "normalizationVersion": 1,
+      "sourceHash": "6d0c42cd1fb5e46560cd4d2be3992e825dcb89814236cf8e41d6cdf19bc54174",
+      "contextFingerprint": "4600aedf70d3729a6e72e7da6f7614ae65d3748680c51c2203ffb2fd5ce72707",
+      "sourceText": "我独立搭建了基于 ROS 2 和 MoveIt 2 的双臂协同分拣仿真系统，负责 14 个关节的轨迹跟踪、碰撞检测和任务调度。在 100 组随机目标位姿测试中，运动规划成功率为 95%，平均规划耗时低于 500 ms。另做了 50 次仿真分拣测试，任务成功率为 94%。",
+      "translatedText": "I built a dual-arm sorting simulation in ROS 2 and MoveIt 2 as an independent project. I implemented trajectory tracking for all 14 joints, collision detection and task scheduling. Motion planning succeeded for 95% of 100 random target poses, with a mean planning time below 500 ms. The robot completed 94% of 50 simulated sorting trials.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "d8f78aa73b9a1185485f3e3990b245dd5943c9ef70f0ea8264abded4f91c21cd": {
       "normalizationVersion": 1,
       "sourceHash": "0fecc4ae7ff0b7fff3ef7e244d83b62431fe5760224e4ca7adef36a4420ddd75",

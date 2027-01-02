@@ -421,6 +421,20 @@
         "costUsd": 0
       }
     },
+    "047b3b7601df593c1b6c1839f8b6b16a6ddf1c476b83bc64d91d43a24c0abbdd": {
+      "normalizationVersion": 1,
+      "sourceHash": "066a79a408ea6f4f408adccb76921fe067d1077b63b0e279ea3d216cc8fd1783",
+      "contextFingerprint": "cc9db3d0d54d89f9f0620dfd8eb2c5b613d8a58bc786791f2a97a2d54f34e03f",
+      "sourceText": "我用 C++ 和 MoveIt Task Constructor 将分拣任务拆成接近目标、抓取、搬运和放置几个阶段。程序根据各阶段的状态反馈协调双臂和夹爪的动作。例如，机械臂到达抓取位姿后，夹爪闭合，随后机械臂抬起物体并移向放置点。任务异常时，程序支持重试。",
+      "translatedText": "I used C++ and MoveIt Task Constructor to break sorting into approach, grasp, transfer and placement stages. The program coordinates the arms and grippers using feedback from each stage. For example, once an arm reaches the grasp pose, the gripper closes and the arm lifts the object and moves it to the placement location. The program can retry failed tasks.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "047ee87b343629e8bb81d013ebb388f0addf60f8cdeb176c313af404e8483f9d": {
       "normalizationVersion": 1,
       "sourceHash": "0aaba09840f7af123f7feefd54c7b29e28ad15021b55332cc5ff77b6d7b7fe86",

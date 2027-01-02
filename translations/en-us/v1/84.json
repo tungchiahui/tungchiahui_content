@@ -785,6 +785,20 @@
         "costUsd": 0
       }
     },
+    "84b91d6210d1804f7f39e31e3163aed1f640cf5485d5c0df5db21d80f8102a9f": {
+      "normalizationVersion": 1,
+      "sourceHash": "ac178b790264ba0c79fbfb2b5c2612941970124ee0868969a7759e4e01cf4726",
+      "contextFingerprint": "0f652c8344aea233465d4b5b5e7d4c2fef0822046a7998f50f43a58a06ab50c2",
+      "sourceText": "两条机械臂各有 7 个自由度。我分别配置左右臂的运动学模型，用 ros2_control 管理两臂的控制器。MoveIt 2 根据目标位姿和场景中的障碍物规划轨迹，JointTrajectoryController 负责跟踪双臂共 14 个关节的目标轨迹。",
+      "translatedText": "Each arm has seven degrees of freedom. I configured each arm’s kinematic model separately and managed both arms’ controllers with ros2_control. MoveIt 2 plans trajectories based on the target pose and surrounding obstacles. JointTrajectoryController tracks the target trajectories for all 14 joints.",
+      "provider": "manual",
+      "model": "codex-semantic-review",
+      "usage": {
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "costUsd": 0
+      }
+    },
     "84bcc9e4be5746d40b33f210b25b9561c3e92fb960c89c6b867a4c9896e2fc8a": {
       "normalizationVersion": 1,
       "sourceHash": "1d184f145c0285fa1ccea09fddcf19e6ea43aeb52eba36619f6d1d44a112a850",
